@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pub
+secrets/
+credentials/
+
+# Local runtime state, database dumps & exported pipeline CSVs
+job-sprint-hub/data/
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.tmp
+job-pipeline-*.csv
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Build & test coverage outputs
+dist/
+build/
+.next/
+coverage/
+.nyc_output/
+.cache/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+.antigravity/
+
+# Optional: Uncomment the lines below if making this repository PUBLIC
+# *.pdf
+# Projects/ai_todo.md

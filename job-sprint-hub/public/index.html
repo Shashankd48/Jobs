@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14-Day Job Sprint & Prep Command Center — Shashank Dubey</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>14-Day Job Sprint &amp; Prep Hub</h1>
+        <p class="subtitle">Remote-First Backend / NestJS / Node.js Search + Daily Interview &amp; Revision Tracker</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="db-pill" class="pill pill-db">MongoDB: connecting...</span>
+        <span id="countdown-pill" class="pill pill-urgent">Loading sprint...</span>
+        <button id="btn-targets" class="btn btn-secondary">Edit Daily Targets</button>
+        <button id="btn-refresh" class="btn btn-primary">Refresh Live Jobs</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Daily Applications</div>
+        <div class="kpi-value" id="kpi-apply">0 / 15</div>
+        <div class="progress-track"><div id="bar-apply" class="progress-fill"></div></div>
+        <div class="kpi-meta" id="kpi-apply-meta">Target: 10–20 quality jobs/day</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Direct Outreach Messages</div>
+        <div class="kpi-value" id="kpi-outreach">0 / 5</div>
+        <div class="progress-track"><div id="bar-outreach" class="progress-fill fill-teal"></div></div>
+        <div class="kpi-meta">Founder / EM DMs &amp; Emails</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label" id="kpi-prep-title">Today's Prep (Day 1)</div>
+        <div class="kpi-value" id="kpi-prep">0 / 4</div>
+        <div class="progress-track"><div id="bar-prep" class="progress-fill fill-indigo"></div></div>
+        <div class="kpi-meta" id="kpi-prep-meta">Coding: 0/2 • SysDesign: 0/1 • STAR: 0/1</div>
+      </div>
+
+      <div class="kpi-card clickable" id="card-revision">
+        <div class="kpi-label">Revision Queue</div>
+        <div class="kpi-value" id="kpi-revision">0</div>
+        <div class="kpi-meta">Topics flagged "Needs Revision" — click to review</div>
+      </div>
+    </section>
+
+    <div id="refresh-banner" class="banner hidden"></div>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="queue">Today's Top 20 Picks <span id="badge-queue" class="badge">0</span></button>
+      <button class="tab" data-tab="pipeline">All Jobs &amp; Pipeline <span id="badge-pipeline" class="badge">0</span></button>
+      <button class="tab" data-tab="prep">Daily Prep &amp; Revision <span id="badge-prep" class="badge">0</span></button>
+      <button class="tab" data-tab="portals">India Portals &amp; JD Analyzer</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: DAILY TOP 20 -->
+      <section id="tab-queue" class="tab-panel active">
+        <div class="panel-header">
+          <div>
+            <h2>Today's Curated Remote Queue (Top 20 India-Eligible Matches)</h2>
+            <p class="muted">Sorted by skill match score against your 8 ATS CVs. Each card picks your best CV and drafts a custom pitch.</p>
+          </div>
+          <div class="panel-controls">
+            <span id="last-sync-text" class="muted small"></span>
+          </div>
+        </div>
+        <div id="queue-list" class="card-list"></div>
+      </section>
+
+      <!-- TAB 2: ALL JOBS & PIPELINE -->
+      <section id="tab-pipeline" class="tab-panel">
+        <div class="panel-header wrap">
+          <div>
+            <h2>All Discovered Jobs &amp; Application Pipeline</h2>
+            <p class="muted" id="pipeline-summary">Track Applied, Saved, Interviewing, and Offer stages.</p>
+          </div>
+          <div class="filters">
+            <input id="filter-search" type="search" placeholder="Search title, company, stack..." />
+            <select id="filter-applied">
+              <option value="all">Applied: All</option>
+              <option value="false">Not Applied Only</option>
+              <option value="true">Applied Only</option>
+            </select>
+            <select id="filter-status">
+              <option value="all">All Statuses</option>
+              <option value="saved">Saved</option>
+              <option value="applied">Applied</option>
+              <option value="interviewing">Interviewing</option>
+              <option value="offer">Offer</option>
+              <option value="new">Unreviewed (New)</option>
+              <option value="skipped">Skipped</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <select id="filter-source">
+              <option value="all">All Sources</option>
+            </select>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filter-restricted" /> Include US/EU Restricted
+            </label>
+            <button id="btn-export-csv" class="btn btn-secondary">Export CSV</button>
+          </div>
+        </div>
+        <div id="pipeline-list" class="card-list"></div>
+      </section>
+
+      <!-- TAB 3: PREP & REVISION -->
+      <section id="tab-prep" class="tab-panel">
+        <div id="revision-section" class="revision-box hidden">
+          <div class="revision-head">
+            <h3>Spaced Revision Queue (Review Weak Topics Today)</h3>
+            <span class="muted small">Mark Done once confident to clear from queue</span>
+          </div>
+          <div id="revision-list" class="prep-grid"></div>
+        </div>
+
+        <div class="panel-header wrap">
+          <div>
+            <h2>14-Day Interview Preparation Plan</h2>
+            <p class="muted">Daily Target: 1 System Design + 2 Coding/Machine Coding + 1 Leadership STAR Story</p>
+          </div>
+          <div class="day-pills" id="day-pills"></div>
+        </div>
+        <div id="prep-list" class="prep-grid"></div>
+      </section>
+
+      <!-- TAB 4: PORTALS & JD ANALYZER -->
+      <section id="tab-portals" class="tab-panel">
+        <div class="two-col">
+          <div class="box">
+            <h2>1-Click Daily Portal Sweep (India &amp; Remote)</h2>
+            <p class="muted">Pre-filtered boolean links for portals that require your browser session. Open each, apply with the paired CV, then paste interesting JDs on the right to log them.</p>
+            <div id="portal-links-list" class="portal-list"></div>
+
+            <hr class="divider" />
+            <h3>Custom Company ATS Boards (Greenhouse / Lever)</h3>
+            <p class="muted small">Add any company's Greenhouse or Lever board slug (e.g., <code>boards.greenhouse.io/<strong>razorpay</strong></code>) to include its jobs in daily refreshes.</p>
+            <form id="form-company" class="inline-form">
+              <select id="comp-provider">
+                <option value="greenhouse">Greenhouse</option>
+                <option value="lever">Lever</option>
+              </select>
+              <input id="comp-slug" type="text" placeholder="board slug (e.g. gitlab)" required />
+              <input id="comp-name" type="text" placeholder="Display name" />
+              <button type="submit" class="btn btn-secondary">Add Board</button>
+            </form>
+            <div id="company-chips" class="chip-row"></div>
+          </div>
+
+          <div class="box">
+            <h2>JD Match Analyzer &amp; Tracker Import</h2>
+            <p class="muted">Paste any Job Description from LinkedIn, Naukri, Indeed, or Instahyre to instantly see which of your 8 CVs fits best, get a custom outreach pitch, and log it.</p>
+            <form id="form-jd" class="stack-form">
+              <div class="row-2">
+                <input id="jd-title" type="text" placeholder="Job Title * (e.g. Senior NestJS Developer)" required />
+                <input id="jd-company" type="text" placeholder="Company Name" />
+              </div>
+              <div class="row-2">
+                <input id="jd-location" type="text" placeholder="Location (e.g. Remote / Bengaluru)" value="Remote" />
+                <input id="jd-url" type="url" placeholder="Job URL (optional)" />
+              </div>
+              <textarea id="jd-desc" rows="7" placeholder="Paste full Job Description here... *" required></textarea>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary" data-save="false">Analyze Match &amp; Pick CV</button>
+                <button type="button" id="btn-jd-save" class="btn btn-secondary">Analyze &amp; Save to Saved</button>
+                <button type="button" id="btn-jd-applied" class="btn btn-success">Analyze &amp; Mark Applied</button>
+              </div>
+            </form>
+            <div id="jd-result" class="jd-result hidden"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Targets Modal -->
+  <dialog id="modal-targets" class="modal">
+    <form id="form-targets" method="dialog" class="stack-form">
+      <h3>Daily Sprint Targets</h3>
+      <label>Daily Quality Applications Target (10–25): <input id="set-apply" type="number" min="5" max="50" /></label>
+      <label>Daily Direct Outreach Messages: <input id="set-outreach" type="number" min="1" max="30" /></label>
+      <label>Daily Coding Problems: <input id="set-coding" type="number" min="1" max="10" /></label>
+      <label>Daily System Design Topics: <input id="set-sd" type="number" min="1" max="5" /></label>
+      <label>Daily Leadership STAR Drills: <input id="set-beh" type="number" min="1" max="5" /></label>
+      <label>Minimum Job Match Score Filter (0–90): <input id="set-minscore" type="number" min="0" max="90" /></label>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary">Save Targets</button>
+        <button type="button" id="btn-close-targets" class="btn btn-secondary">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

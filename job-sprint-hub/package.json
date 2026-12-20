@@ -1,0 +1,17 @@
+{
+  "name": "shashank-job-sprint-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "14-Day Job Sprint & Interview Prep Command Center for Shashank Dubey",
+  "scripts": {
+    "start": "node server.mjs",
+    "fetch": "node -e \"import('./src/store.mjs').then(async s => { await s.connectDb(); const a = await import('./src/aggregator.mjs'); console.log(await a.refreshJobs()); await s.closeDb(); })\""
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.0"
+  }
+}
