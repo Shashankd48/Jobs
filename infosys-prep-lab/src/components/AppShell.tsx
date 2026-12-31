@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Bot,
+  Braces,
   CloudCog,
   Code2,
   Database,
@@ -19,7 +20,9 @@ import {
 } from 'lucide-react';
 import type { DocMeta } from '@/lib/docs';
 import type { NoteMeta } from '@/lib/notes-library';
+import type { SearchEntry } from '@/lib/search-index';
 import { SITE_CATEGORIES } from '@/lib/categories';
+import { GlobalSearch } from './GlobalSearch';
 
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   'backend-architecture': Server,
@@ -27,15 +30,18 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   'system-design': Network,
   devops: CloudCog,
   'ai-and-code': Bot,
+  'dsa-and-coding': Braces,
 };
 
 export function AppShell({
   docs,
   notes,
+  searchIndex,
   children,
 }: {
   docs: DocMeta[];
   notes: NoteMeta[];
+  searchIndex: SearchEntry[];
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -50,11 +56,12 @@ export function AppShell({
 
   const sidebar = (
     <div className="flex h-full flex-col">
-      <div className="border-b border-slate-800/80 px-4 py-4">
+      <div className="space-y-3 border-b border-slate-800/80 px-4 py-4">
         <Link href="/" className="block" onClick={() => setMobileOpen(false)}>
           <div className="text-sm font-bold tracking-tight text-white">Backend Engineering Docs</div>
-          <div className="mt-0.5 text-[11.5px] text-slate-400">7 YoE • Node.js, AWS & AI</div>
+          <div className="mt-0.5 text-[11.5px] text-slate-400">7 YoE • Node.js, AWS, DSA & AI</div>
         </Link>
+        <GlobalSearch entries={searchIndex} />
       </div>
 
       <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
@@ -126,7 +133,7 @@ export function AppShell({
               className={linkCls(pathname.startsWith('/scenarios'))}
             >
               <ListChecks className="h-4 w-4 shrink-0" />
-              <span>All 76 Interview Q&As</span>
+              <span>All 84 Interview Q&As</span>
             </Link>
             <Link
               href="/notes"
@@ -188,6 +195,9 @@ export function AppShell({
             <Menu className="h-5 w-5" />
           </button>
           <span className="text-sm font-semibold text-white">Backend Engineering Docs</span>
+          <div className="ml-auto w-36 sm:w-48">
+            <GlobalSearch entries={searchIndex} />
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 lg:px-12 lg:py-10">

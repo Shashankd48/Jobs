@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
   ArrowRight,
   Bot,
+  Braces,
   CloudCog,
   Code2,
   Database,
@@ -20,6 +21,7 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   'system-design': Network,
   devops: CloudCog,
   'ai-and-code': Bot,
+  'dsa-and-coding': Braces,
 };
 
 export default function HomePage() {
@@ -49,26 +51,28 @@ export default function HomePage() {
           Browse by Category
         </h2>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {/* Card 1: Top 30 Most Asked Questions */}
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {/* Featured Full-Width Card: Top 30 Most Asked Questions */}
           <Link
             href="/faq"
-            className="group flex flex-col rounded-xl border border-cyan-500/35 bg-[#0d1524] p-6 transition hover:border-cyan-400/70 hover:bg-[#101a2d]"
+            className="group flex flex-col justify-between gap-4 rounded-xl border border-cyan-500/35 bg-[#0d1524] p-6 transition hover:border-cyan-400/70 hover:bg-[#101a2d] md:col-span-2 lg:col-span-3 sm:flex-row sm:items-center"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-start gap-4">
               <div className="rounded-lg bg-cyan-500/15 p-2.5 text-cyan-300">
                 <HelpCircle className="h-5 w-5" />
               </div>
-              <span className="font-mono text-xs text-slate-400">30 questions</span>
+              <div>
+                <h3 className="text-lg font-bold text-white group-hover:text-cyan-200">
+                  Top 30 Most Asked Questions
+                </h3>
+                <p className="mt-1 max-w-2xl text-[13.5px] leading-relaxed text-slate-400">
+                  The highest-frequency backend interview questions — each with a plain-English answer, diagram, code example, and edge cases.
+                </p>
+              </div>
             </div>
-            <h3 className="mt-4 text-lg font-bold text-white group-hover:text-cyan-200">
-              Top 30 Most Asked Questions
-            </h3>
-            <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-400">
-              The highest-frequency backend interview questions — each with a plain-English answer, diagram, code example, and edge cases.
-            </p>
-            <div className="mt-auto flex items-center gap-1 pt-5 text-xs font-semibold text-cyan-300">
-              Open Questions <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+            <div className="flex shrink-0 items-center gap-2 text-xs font-semibold text-cyan-300">
+              <span>30 questions</span>
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
             </div>
           </Link>
 
@@ -126,7 +130,7 @@ export default function HomePage() {
           >
             <ListChecks className="h-5 w-5 text-emerald-400" />
             <h3 className="mt-3 text-sm font-semibold text-white group-hover:text-cyan-200">
-              All 76 Interview Q&As
+              All 84 Interview Q&As
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
               Searchable written Q&A bank with common mistakes, production answers, and edge cases.

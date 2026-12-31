@@ -15,7 +15,9 @@
     "lab:outbox": "node backend-lab/04-outbox-idempotency-sim.mjs",
     "lab:eventloop": "node backend-lab/05-event-loop-backpressure.mjs",
     "lab:ai": "node backend-lab/06-ai-rag-agent-lab.mjs",
-    "lab:edges": "node backend-lab/07-edge-cases-proof.mjs"
+    "lab:edges": "node backend-lab/07-edge-cases-proof.mjs",
+    "lab:dsa": "node backend-lab/08-dsa-patterns.mjs",
+    "lab:coding": "node backend-lab/09-machine-coding.mjs"
   },
   "dependencies": {
     "highlight.js": "^11.13.0",

@@ -12,6 +12,8 @@ const labs = [
   '05-event-loop-backpressure.mjs',
   '06-ai-rag-agent-lab.mjs',
   '07-edge-cases-proof.mjs',
+  '08-dsa-patterns.mjs',
+  '09-machine-coding.mjs',
 ];
 
 let failed = 0;
@@ -24,4 +26,4 @@ if (failed > 0) {
   console.error(`\n${failed} lab(s) failed.`);
   process.exit(1);
 }
-console.log('All 7 backend/AI labs passed cleanly!');
+console.log('All 9 backend/AI/DSA labs passed cleanly!');

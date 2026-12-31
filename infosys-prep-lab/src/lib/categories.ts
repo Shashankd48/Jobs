@@ -347,6 +347,50 @@ export const SITE_CATEGORIES: SiteCategory[] = [
       },
     ],
   },
+  {
+    slug: 'dsa-and-coding',
+    title: 'DSA & Backend Machine-Coding',
+    shortTitle: 'DSA & Coding',
+    description:
+      'Practical interview DSA (Sliding Window, Heap, Trie, Graphs, Trees, DP), Big-O cheatsheet, and 6 runnable Node.js machine-coding drills.',
+    color: 'border-teal-500/30 hover:border-teal-400/60',
+    diagram: DIAGRAMS.dsa,
+    topics: [
+      {
+        title: 'Practical Backend DSA Patterns (Node.js & JS)',
+        description: 'Sliding Window, Min-Heap Top-K, Merge Intervals & sweep line, Kahn’s Topo Sort, Binary Search on Answer & Trie autocomplete.',
+        href: '/docs/22-backend-dsa-patterns',
+        type: 'Production Guide',
+        readTime: '16 min',
+      },
+      {
+        title: 'Core DSA Foundations: Trees, Graphs, Backtracking & DP',
+        description: 'Complete Big-O table, BST bounds trap, BFS/DFS/Dijkstra, Prefix Sum + HashMap, Backtracking & 5 essential DP patterns.',
+        href: '/docs/24-dsa-trees-graphs-dp-cheatsheet',
+        type: 'Production Guide',
+        readTime: '16 min',
+      },
+      {
+        title: '6 Classic Backend Machine-Coding Drills',
+        description: 'O(1) LRU TTL Cache, Bounded Async Concurrency Pool, Retry w/ Full Jitter, EventBus, Nested Transactional KV Store & Throttle.',
+        href: '/docs/23-machine-coding-drills',
+        type: 'Production Guide',
+        readTime: '15 min',
+      },
+      {
+        title: 'Runnable DSA & Coding Labs (VS Code View)',
+        description: 'Open 08-dsa-patterns.mjs and 09-machine-coding.mjs (run with `npm run lab:dsa` and `npm run lab:coding`).',
+        href: '/code-vault',
+        type: 'Code Vault',
+      },
+      {
+        title: 'DSA & Coding Interview Q&A Bank',
+        description: 'Filter the 84-question reference bank down to DSA & Coding questions with edge cases and follow-ups.',
+        href: '/scenarios',
+        type: 'Q&A',
+      },
+    ],
+  },
 ];
 
 export function getCategoryBySlug(slug: string): SiteCategory | undefined {

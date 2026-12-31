@@ -10,7 +10,8 @@ export type ScenarioCategory =
   | 'AI-First'
   | 'Architecture & Lead'
   | 'Edge Cases'
-  | 'Express & APIs';
+  | 'Express & APIs'
+  | 'DSA & Coding';
 
 export interface ScenarioCard {
   id: string;
@@ -1106,6 +1107,120 @@ export const SCENARIO_CARDS: ScenarioCard[] = [
     followUp: 'When should you move heavy aggregations from PostgreSQL (OLTP) to ClickHouse/Athena (OLAP)?',
     docSlug: '21-gap-analysis-and-missing-topics',
   },
+  // === 8 NEW DSA & MACHINE-CODING Q&As (76 -> 84!) ===
+  {
+    id: 'dsa-1',
+    category: 'DSA & Coding',
+    difficulty: 'Senior',
+    question: 'You have 10 million API request logs and need the Top-10 slowest endpoints using minimal memory. How do you solve it?',
+    juniorTrap: 'Sorting all 10 million logs in memory (`O(N log N)` time, `O(N)` RAM -> OOM!).',
+    seniorAnswer:
+      'Maintain a **Min-Heap of fixed size `K = 10`**! Time complexity drops to **`O(N log K)`** and RAM is just **`O(K)`** (10 items!). The *smallest* latency among the top 10 stays at the heap root; any faster log is skipped in `O(1)`, and any slower log replaces the root and sifts down in `O(log 10)`.',
+    edgeCases: [
+      'JavaScript has no built-in Heap — know how to implement `siftUp` / `siftDown` cleanly!',
+      'In production streaming, aggregate per-route p99 using T-Digest / HDR Histogram instead of raw logs.',
+    ],
+    followUp: 'Why a Min-Heap (not a Max-Heap) when searching for the K *largest* elements?',
+    docSlug: '22-backend-dsa-patterns',
+  },
+  {
+    id: 'dsa-2',
+    category: 'DSA & Coding',
+    difficulty: 'Senior',
+    question: 'How do you design an `O(1)` LRU Cache with TTL in JavaScript/Node.js — and what subtle bug trips candidates up?',
+    juniorTrap: 'Using an array (`indexOf` + `splice` = `O(N)` per access!) or forgetting TTL expiry checks.',
+    seniorAnswer:
+      'Leverage JS **`Map`**, which preserves insertion order in `O(1)`! On `get(k)`: check if `Date.now() > entry.expiresAt` (delete & return `undefined` — **don’t refresh expired keys!**), then `map.delete(k); map.set(k, entry)` to mark most-recently used. On `set(k, v)`: delete existing `k`, or if at capacity evict `map.keys().next().value` (the oldest key).',
+    edgeCases: [
+      'Guard `capacity <= 0`, and periodically sweep expired keys so dead entries don’t hog RAM until eviction!',
+    ],
+    followUp: 'How would you explain LRU vs LFU eviction in Redis?',
+    docSlug: '23-machine-coding-drills',
+  },
+  {
+    id: 'dsa-3',
+    category: 'DSA & Coding',
+    difficulty: 'Lead',
+    question: 'You have 500 URLs to fetch with at most 5 concurrent requests, preserving result order. Why is chunking into batches of 5 slower than a worker pool?',
+    juniorTrap: 'Using `for` + `await Promise.all(urls.slice(i, i+5))` batches.',
+    seniorAnswer:
+      'With fixed batches, if 1 URL in batch 1 takes 5 seconds and the other 4 finish in 50ms, **4 worker slots sit completely idle for 4.95 seconds!** Instead, spawn 5 async workers pulling `const idx = nextIdx++` synchronously (safe in single-threaded JS because there’s no `await` before `++`) and storing `PromiseSettledResult` into `results[idx]`. Throughput stays maxed at 5/5!',
+    edgeCases: [
+      'Always catch per-task errors inside the worker so 1 failed fetch doesn’t abort the other 499!',
+    ],
+    followUp: 'Why is `nextIdx++` race-free in Node.js without a mutex?',
+    docSlug: '23-machine-coding-drills',
+  },
+  {
+    id: 'dsa-4',
+    category: 'DSA & Coding',
+    difficulty: 'Senior',
+    question: 'Given a list of clinic appointment slots `[start, end)`, how do you merge overlapping windows and compute the peak number of simultaneous bookings?',
+    juniorTrap: 'Comparing every pair with nested loops (`O(N²)`).',
+    seniorAnswer:
+      'For merging: sort by `start` (`O(N log N)`), then iterate once extending `last[1] = Math.max(last[1], end)` whenever `start < last[1]`. For peak concurrency: use a **sweep-line** emitting `[start, +1]` and `[end, -1]`, sorting by time (and `-1` *before* `+1` on ties for half-open `[start, end)` intervals!), tracking the running max!',
+    edgeCases: [
+      'Clarify touching intervals: `[9, 10)` and `[10, 11)` do NOT overlap (`start < end`), whereas closed `[9, 10]` and `[10, 11]` do!',
+    ],
+    followUp: 'How would you prevent overlapping bookings inside PostgreSQL itself (`EXCLUDE USING gist`)?',
+    docSlug: '22-backend-dsa-patterns',
+  },
+  {
+    id: 'dsa-5',
+    category: 'DSA & Coding',
+    difficulty: 'Lead',
+    question: 'A job runner has tasks with dependencies (e.g., `build` depends on `lint`, `deploy` depends on `build` & `test`). How do you order execution and detect circular deadlocks?',
+    juniorTrap: 'Running a naive recursive DFS without a cycle/visiting state.',
+    seniorAnswer:
+      'Use **Kahn’s Topological Sort (BFS)** (`O(V + E)`): compute `inDegree` for every task, enqueue all tasks with `inDegree === 0`, pop & decrement neighbors’ `inDegree`, pushing newly zeroed tasks. If `output.length < totalNodes`, a **cycle exists**! Bonus: all tasks with `inDegree === 0` in the same wave can execute **in parallel via `Promise.all`**.',
+    edgeCases: [
+      'In recursive DFS Topo Sort, use 3 states (`unvisited`, `visiting`, `visited`) to catch cycles accurately.',
+    ],
+    followUp: 'Where else do DAGs / Topological Sort show up in backend systems (NestJS DI, DB migrations, Terraform)?',
+    docSlug: '22-backend-dsa-patterns',
+  },
+  {
+    id: 'dsa-6',
+    category: 'DSA & Coding',
+    difficulty: 'Lead',
+    question: 'Design an in-memory Key-Value Store supporting nested `BEGIN`, `COMMIT`, and `ROLLBACK` transactions in `O(1)` rollback.',
+    juniorTrap: 'Cloning the entire base `Map` on every `BEGIN` (`O(N)` memory/time per nested tx!).',
+    seniorAnswer:
+      'Keep a `base` Map plus a **stack of overlay transaction `Map`s (`layers`)**. `set(k, v)` writes to the top layer; `delete(k)` writes a unique **`DELETED` Symbol tombstone** (so it shadows committed parent keys!). `get(k)` scans from top layer down to `base`. `BEGIN` pushes an empty Map; `ROLLBACK` simply pops (`O(1)`); `COMMIT` merges top layer into the layer underneath (deleting from `base` on tombstones).',
+    edgeCases: [
+      'Throw/handle calling `COMMIT`/`ROLLBACK` with no active transaction, and test deleting then rolling back inside nested transactions!',
+    ],
+    followUp: 'Why wouldn’t storing `null` or `undefined` work safely as the delete tombstone?',
+    docSlug: '23-machine-coding-drills',
+  },
+  {
+    id: 'dsa-7',
+    category: 'DSA & Coding',
+    difficulty: 'Senior',
+    question: 'How do frameworks like Fastify match `/api/users/:id/orders` in nanoseconds — and why is a Trie better than scanning regexes?',
+    juniorTrap: 'Iterating over 400 registered route regexes sequentially on every request (`O(R)`).',
+    seniorAnswer:
+      'A **Trie / compressed Radix Tree** matches routes in **`O(L)`** (length of the URL path), completely independent of whether your API has 10 or 10,000 endpoints! Same structure powers **autocomplete / typeahead** and **IP CIDR longest-prefix routing** tables inside routers/load balancers.',
+    edgeCases: [
+      'Handle priority order: static segments (`/users/me`) must match before param wildcards (`/users/:id`)!',
+    ],
+    followUp: 'What’s the RAM trade-off of a Trie vs a HashMap for exact matches?',
+    docSlug: '22-backend-dsa-patterns',
+  },
+  {
+    id: 'dsa-8',
+    category: 'DSA & Coding',
+    difficulty: 'Senior',
+    question: 'What subtle bugs happen when candidates write an in-memory `EventBus` (`on`, `once`, `off`, `emit`) in Node.js?',
+    juniorTrap: 'Iterating directly over the live listener array/Set without `try/catch` around callbacks.',
+    seniorAnswer:
+      'Three classic bugs: (1) One throwing listener crashes `emit()` and skips all remaining subscribers → wrap each call in `try/catch`! (2) A `once()` listener deleting itself while iterating mutates the collection mid-loop → snapshot `[...listeners]` before looping! (3) Calling `off()` with a `once()` wrapper fails unless `on()` returns an `unsubscribe` closure or maps original fn → wrapper.',
+    edgeCases: [
+      'Always remind interviewers that in-process `EventBus` loses events on crash — use Outbox + SQS/Kafka for durable workflows.',
+    ],
+    followUp: 'How do you prevent listener memory leaks when subscribing per HTTP request?',
+    docSlug: '23-machine-coding-drills',
+  },
 ];
 
 export const SCENARIO_CATEGORIES: ScenarioCategory[] = [
@@ -1121,4 +1236,5 @@ export const SCENARIO_CATEGORIES: ScenarioCategory[] = [
   'Architecture & Lead',
   'Edge Cases',
   'Express & APIs',
+  'DSA & Coding',
 ];

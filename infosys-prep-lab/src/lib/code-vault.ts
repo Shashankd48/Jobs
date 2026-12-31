@@ -103,6 +103,18 @@ const DESCRIPTIONS: Record<string, { group: VaultFile['group']; language: string
     summary: 'Proves 8 subtle backend bugs live: float money, remainder split, numeric sort, Jan 31 DST/month-end clamp, CSV injection, allSettled, CSPRNG OTP & O(1) LRU TTL.',
     runHint: 'npm run lab:edges',
   },
+  'backend-lab/08-dsa-patterns.mjs': {
+    group: 'Node.js Labs',
+    language: 'javascript',
+    summary: '6 runnable backend DSA proofs with assertions: Sliding Window, Min-Heap Top-K, Merge Intervals + Peak Overlap, Topo Sort + cycle detection, Binary Search on Answer & Trie.',
+    runHint: 'npm run lab:dsa',
+  },
+  'backend-lab/09-machine-coding.mjs': {
+    group: 'Node.js Labs',
+    language: 'javascript',
+    summary: '6 classic machine-coding drills with assertions: O(1) LRU TTL, Bounded Async Concurrency Pool, Retry w/ Full Jitter, Error-Isolated EventBus, Nested Transactional KV Store & Throttle.',
+    runHint: 'npm run lab:coding',
+  },
   'infra/sql/01-race-condition-postgres.sql': {
     group: 'SQL & Locking',
     language: 'sql',

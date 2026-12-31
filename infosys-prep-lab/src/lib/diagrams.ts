@@ -87,6 +87,14 @@ export const DIAGRAMS: Record<string, DiagramMeta> = {
       'Separate AWS accounts for Dev, Staging, and Production with zero shared databases or secrets. Build one immutable git-sha image, promote through CI security gates and anonymized Staging, roll out via Canary + Feature Flags with auto-rollback, and run PITR restore drills, burn-rate SLO alerts, and k6 load tests.',
     href: '/docs/20-managing-production-environments',
   },
+  dsa: {
+    src: '/images/dsa-patterns-cheatsheet.svg',
+    title: 'Practical Backend DSA Patterns Map (9 Patterns)',
+    alt: 'Three-by-three grid mapping 9 practical DSA patterns (HashMap, Sliding Window, LRU, Heap, Intervals, Binary Search, Trie, Graphs/Topo Sort, Monotonic Queue) to backend system uses and traps',
+    caption:
+      'Every pattern shown powers real backend infrastructure: sliding windows for rate limiters, HashMap+DLL for LRU caches, Min-Heaps for Top-K slow queries and schedulers, Intervals for bookings, Tries for HTTP routers, and Topo Sort for dependency DAGs and cycle detection.',
+    href: '/docs/22-backend-dsa-patterns',
+  },
 };
 
 export const DOC_DIAGRAM_MAP: Record<string, DiagramMeta> = {
@@ -105,6 +113,9 @@ export const DOC_DIAGRAM_MAP: Record<string, DiagramMeta> = {
   '18-design-patterns-for-backend-engineers': DIAGRAMS.patterns,
   '19-security-risks-and-fixes-handbook': DIAGRAMS.security,
   '20-managing-production-environments': DIAGRAMS.prodops,
+  '22-backend-dsa-patterns': DIAGRAMS.dsa,
+  '23-machine-coding-drills': DIAGRAMS.dsa,
+  '24-dsa-trees-graphs-dp-cheatsheet': DIAGRAMS.dsa,
 };
 
 export const NOTE_DIAGRAM_MAP: Record<string, DiagramMeta> = {
