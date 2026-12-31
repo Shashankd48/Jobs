@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="a-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="680" fill="#0f172a"/>
+  <text x="640" y="40" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">AI Agent ReAct Loop &amp; MCP Server Architecture</text>
+  <text x="640" y="64" text-anchor="middle" fill="#94a3b8" font-size="13">Standardized, tenant-scoped, guardrail-protected tool execution (JSON-RPC 2.0)</text>
+
+  <!-- User -->
+  <rect x="40" y="210" width="150" height="90" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="1.8"/>
+  <text x="115" y="248" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">User / App</text>
+  <text x="115" y="269" text-anchor="middle" fill="#94a3b8" font-size="11.5">JWT + Goal</text>
+  <text x="115" y="286" text-anchor="middle" fill="#7dd3fc" font-size="10.5">SSE Stream</text>
+
+  <line x1="190" y1="255" x2="236" y2="255" stroke="#38bdf8" stroke-width="2" marker-end="url(#a-cyan)"/>
+
+  <!-- Agent Orchestrator Box -->
+  <rect x="240" y="108" width="380" height="310" rx="16" fill="#0b1220" stroke="#818cf8" stroke-width="2"/>
+  <text x="430" y="136" text-anchor="middle" fill="#c7d2fe" font-size="14" font-weight="700">AI Agent Orchestrator (Node.js / Express)</text>
+
+  <rect x="268" y="156" width="156" height="58" rx="9" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="346" y="182" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">LLM Reasoning</text>
+  <text x="346" y="199" text-anchor="middle" fill="#c4b5fd" font-size="10.5">Bedrock / Claude / GPT</text>
+
+  <rect x="444" y="156" width="150" height="58" rx="9" fill="#3b1d2e" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="519" y="182" text-anchor="middle" fill="#ffe4e6" font-size="12.5" font-weight="700">Guardrails</text>
+  <text x="519" y="199" text-anchor="middle" fill="#fda4af" font-size="10">maxSteps=6 • $ Budget</text>
+
+  <line x1="424" y1="185" x2="440" y2="185" stroke="#fbbf24" stroke-width="1.8"/>
+
+  <rect x="268" y="236" width="326" height="60" rx="9" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="431" y="262" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Zod Arg Check + Tenant Injection</text>
+  <text x="431" y="280" text-anchor="middle" fill="#7dd3fc" font-size="10.5">tenantId &amp; roles from JWT — NEVER from LLM!</text>
+
+  <line x1="346" y1="214" x2="346" y2="232" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#a-purple)"/>
+
+  <rect x="268" y="318" width="156" height="68" rx="9" fill="#3f2d0f" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="346" y="344" text-anchor="middle" fill="#fef3c7" font-size="12.5" font-weight="700">HITL Gate</text>
+  <text x="346" y="361" text-anchor="middle" fill="#fde68a" font-size="10">Refund / Email / Write</text>
+  <text x="346" y="375" text-anchor="middle" fill="#fcd34d" font-size="10">Require Human OK</text>
+
+  <rect x="444" y="318" width="150" height="68" rx="9" fill="#0f2f2b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="519" y="344" text-anchor="middle" fill="#ecfdf5" font-size="12.5" font-weight="700">MCP Client</text>
+  <text x="519" y="361" text-anchor="middle" fill="#6ee7b7" font-size="10">Streamable HTTP</text>
+  <text x="519" y="375" text-anchor="middle" fill="#a7f3d0" font-size="10">or stdio (local)</text>
+
+  <line x1="346" y1="296" x2="346" y2="314" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#a-amber)"/>
+  <line x1="519" y1="296" x2="519" y2="314" stroke="#34d399" stroke-width="1.8" marker-end="url(#a-green)"/>
+  <line x1="424" y1="352" x2="440" y2="352" stroke="#34d399" stroke-width="1.8" marker-end="url(#a-green)"/>
+
+  <!-- JSON-RPC Bridge -->
+  <line x1="594" y1="352" x2="736" y2="188" stroke="#34d399" stroke-width="2" marker-end="url(#a-green)"/>
+  <line x1="594" y1="352" x2="736" y2="318" stroke="#34d399" stroke-width="2" marker-end="url(#a-green)"/>
+  <line x1="594" y1="352" x2="736" y2="448" stroke="#34d399" stroke-width="2" marker-end="url(#a-green)"/>
+
+  <rect x="630" y="294" width="90" height="44" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="675" y="313" text-anchor="middle" fill="#ecfdf5" font-size="10" font-weight="700">JSON-RPC</text>
+  <text x="675" y="328" text-anchor="middle" fill="#a7f3d0" font-size="9.5">OAuth Scope</text>
+
+  <!-- 3 MCP Servers -->
+  <rect x="740" y="132" width="290" height="106" rx="12" fill="#0f2f2b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="885" y="160" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">MCP Server 1: Orders DB</text>
+  <text x="885" y="182" text-anchor="middle" fill="#6ee7b7" font-size="11.5">Tool: lookup_order (Read-Only)</text>
+  <text x="885" y="201" text-anchor="middle" fill="#94a3b8" font-size="10.5">PG Read-Only Role • 3s timeout</text>
+  <text x="885" y="218" text-anchor="middle" fill="#94a3b8" font-size="10.5">Row-Level Security • 8KB cap</text>
+
+  <rect x="740" y="264" width="290" height="106" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+  <text x="885" y="292" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">MCP Server 2: Knowledge RAG</text>
+  <text x="885" y="314" text-anchor="middle" fill="#c7d2fe" font-size="11.5">Tool: search_runbooks • Resource: docs://</text>
+  <text x="885" y="333" text-anchor="middle" fill="#94a3b8" font-size="10.5">Hybrid BM25 + pgvector (RRF)</text>
+  <text x="885" y="350" text-anchor="middle" fill="#94a3b8" font-size="10.5">ACL Pre-Filter BEFORE prompt</text>
+
+  <rect x="740" y="396" width="290" height="106" rx="12" fill="#2d1f3a" stroke="#c084fc" stroke-width="1.8"/>
+  <text x="885" y="424" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">MCP Server 3: Tickets / Email</text>
+  <text x="885" y="446" text-anchor="middle" fill="#d8b4fe" font-size="11.5">Tool: create_ticket (Idempotency Key)</text>
+  <text x="885" y="465" text-anchor="middle" fill="#94a3b8" font-size="10.5">Prompt Template: postmortem_tpl</text>
+  <text x="885" y="482" text-anchor="middle" fill="#94a3b8" font-size="10.5">Allowlisted domains • HITL gated</text>
+
+  <!-- Right Side Targets -->
+  <rect x="1080" y="150" width="160" height="70" rx="10" fill="#1e293b" stroke="#475569"/>
+  <text x="1160" y="180" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">PostgreSQL</text>
+  <text x="1160" y="199" text-anchor="middle" fill="#94a3b8" font-size="10.5">RO Replica + RLS</text>
+  <line x1="1030" y1="185" x2="1076" y2="185" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a-cyan)"/>
+
+  <rect x="1080" y="282" width="160" height="70" rx="10" fill="#1e293b" stroke="#475569"/>
+  <text x="1160" y="312" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">pgvector + BM25</text>
+  <text x="1160" y="331" text-anchor="middle" fill="#94a3b8" font-size="10.5">HNSW + GIN Index</text>
+  <line x1="1030" y1="317" x2="1076" y2="317" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a-cyan)"/>
+
+  <rect x="1080" y="414" width="160" height="70" rx="10" fill="#1e293b" stroke="#475569"/>
+  <text x="1160" y="444" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Jira / Email API</text>
+  <text x="1160" y="463" text-anchor="middle" fill="#94a3b8" font-size="10.5">Scoped Token</text>
+  <line x1="1030" y1="449" x2="1076" y2="449" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a-cyan)"/>
+
+  <!-- Bottom Observability & Memory Bar -->
+  <rect x="240" y="468" width="380" height="106" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="430" y="497" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">Memory, Audit Log &amp; Observability</text>
+  <text x="430" y="519" text-anchor="middle" fill="#94a3b8" font-size="11.5">• Short-term thread state (Postgres / Redis)</text>
+  <text x="430" y="538" text-anchor="middle" fill="#94a3b8" font-size="11.5">• OTel / Langfuse: TTFT, tokens, $/tenant, tool trace</text>
+  <text x="430" y="557" text-anchor="middle" fill="#94a3b8" font-size="11.5">• Security audit log: every tool call &amp; blocked arg</text>
+  <line x1="430" y1="418" x2="430" y2="464" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+
+  <rect x="660" y="536" width="580" height="58" rx="10" fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.4)"/>
+  <text x="950" y="561" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">MCP Primitives:  Tools (model-controlled actions)  •  Resources (app-controlled context)  •  Prompts (user templates)</text>
+  <text x="950" y="580" text-anchor="middle" fill="#cbd5e1" font-size="11">Golden rule: Delimit all tool outputs as UNTRUSTED DATA to neutralize indirect prompt injection.</text>
+
+  <text x="640" y="646" text-anchor="middle" fill="#64748b" font-size="11.5">Remember: Never dump console.log() onto stdout in stdio MCP servers (corrupts JSON-RPC framing — log to stderr).</text>
+</svg>

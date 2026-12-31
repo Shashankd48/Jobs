@@ -1,0 +1,47 @@
+# Production Redis Configuration (ElastiCache / Self-Hosted Redis 7)
+# Every setting below maps to a real production incident!
+
+# --- MEMORY MANAGEMENT ---
+# Rule of thumb: Set maxmemory to ~70-75% of instance RAM to leave headroom for:
+# - copy-on-write fork() during RDB/AOF rewrite (can briefly double RAM usage!)
+# - client output buffers, replication backlog, fragmentation overhead
+maxmemory 3gb
+
+# CRITICAL INTERVIEW CHOICE:
+# - Pure CACHE cluster:        allkeys-lru or allkeys-lfu (evicts least used keys cleanly)
+# - Mixed CACHE + SESSIONS:    volatile-lru (evicts ONLY keys with TTL!) — still risky; BETTER to separate clusters!
+# - Queue / Lock / RateLimit:  noeviction (fails writes loudly rather than silently deleting distributed locks or jobs!)
+maxmemory-policy allkeys-lru
+maxmemory-samples 10
+
+# Protect memory from active defragmentation fragmentation spikes
+activedefrag yes
+active-defrag-ignore-bytes 100mb
+active-defrag-threshold-lower 10
+
+# --- LAZY FREEING (Prevent event-loop freeze when deleting giant keys!) ---
+lazyfree-lazy-eviction yes
+lazyfree-lazy-expire yes
+lazyfree-lazy-server-del yes
+replica-lazy-flush yes
+
+# --- PERSISTENCE ---
+# Pure cache: disable RDB/AOF to save CPU/RAM/fork spikes!
+# Durable state (sessions/BullMQ/streams): enable AOF with everysec
+appendonly yes
+appendfsync everysec
+no-appendfsync-on-rewrite yes
+aof-use-rdb-preamble yes
+
+# --- PROTECT AGAINST DANGEROUS O(N) COMMANDS & SLOW QUERIES ---
+# KEYS * blocks the single Redis main thread! Use SCAN in production.
+rename-command KEYS ""
+rename-command FLUSHALL ""
+rename-command FLUSHDB ""
+slowlog-log-slower-than 10000
+slowlog-max-len 256
+
+# --- CLIENT OUTPUT BUFFER LIMITS (Prevent Pub/Sub slow consumers causing OOM!) ---
+client-output-buffer-limit normal 0 0 0
+client-output-buffer-limit replica 256mb 64mb 60
+client-output-buffer-limit pubsub 32mb 8mb 60

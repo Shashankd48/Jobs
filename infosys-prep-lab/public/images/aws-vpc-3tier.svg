@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <text x="640" y="38" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">AWS Production Multi-AZ 3-Tier VPC Architecture</text>
+
+  <!-- Entry Bar -->
+  <g transform="translate(275,60)">
+    <rect x="0" y="0" width="140" height="48" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <text x="70" y="29" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="600">Users / Browser</text>
+
+    <line x1="140" y1="24" x2="192" y2="24" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="196" y="0" width="150" height="48" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="271" y="22" text-anchor="middle" fill="#f1f5f9" font-size="13.5" font-weight="600">Route 53</text>
+    <text x="271" y="38" text-anchor="middle" fill="#94a3b8" font-size="11">DNS + Health Check</text>
+
+    <line x1="346" y1="24" x2="398" y2="24" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="402" y="0" width="190" height="48" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="497" y="22" text-anchor="middle" fill="#f1f5f9" font-size="13.5" font-weight="600">CloudFront + WAF</text>
+    <text x="497" y="38" text-anchor="middle" fill="#94a3b8" font-size="11">CDN • TLS • Rate Rules</text>
+
+    <line x1="497" y1="48" x2="497" y2="92" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="510" y="75" fill="#7dd3fc" font-size="11">HTTPS 443</text>
+  </g>
+
+  <!-- Outer VPC Container -->
+  <rect x="48" y="138" width="955" height="540" rx="16" fill="#0b1220" stroke="#475569" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="72" y="166" fill="#e2e8f0" font-size="14" font-weight="700">AWS Region (VPC 10.20.0.0/16) — High Availability Across 2 AZs</text>
+
+  <!-- AZ Column Labels -->
+  <rect x="190" y="182" width="380" height="476" rx="12" fill="rgba(30,41,59,0.28)" stroke="#334155" stroke-width="1"/>
+  <text x="380" y="206" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="600">Availability Zone A (ap-south-1a)</text>
+
+  <rect x="594" y="182" width="380" height="476" rx="12" fill="rgba(30,41,59,0.28)" stroke="#334155" stroke-width="1"/>
+  <text x="784" y="206" text-anchor="middle" fill="#94a3b8" font-size="12.5" font-weight="600">Availability Zone B (ap-south-1b)</text>
+
+  <!-- Tier 1: Public Subnets -->
+  <rect x="68" y="224" width="888" height="112" rx="10" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.35)"/>
+  <text x="82" y="252" fill="#7dd3fc" font-size="12" font-weight="700">TIER 1</text>
+  <text x="82" y="270" fill="#bae6fd" font-size="11.5">Public Subnets</text>
+  <text x="82" y="286" fill="#64748b" font-size="10.5">10.20.0.0/24</text>
+  <text x="82" y="300" fill="#64748b" font-size="10.5">10.20.1.0/24</text>
+
+  <rect x="330" y="246" width="350" height="68" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="2"/>
+  <text x="505" y="275" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Application Load Balancer (ALB)</text>
+  <text x="505" y="297" text-anchor="middle" fill="#7dd3fc" font-size="11.5">Terminates TLS 1.3 • Target Health Checks • SG: alb_sg</text>
+
+  <rect x="760" y="246" width="176" height="68" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="848" y="275" text-anchor="middle" fill="#fef3c7" font-size="13.5" font-weight="600">NAT Gateway</text>
+  <text x="848" y="295" text-anchor="middle" fill="#fbbf24" font-size="10.5">Outbound 3rd-party APIs</text>
+
+  <!-- Tier 2: Private App Subnets -->
+  <rect x="68" y="366" width="888" height="122" rx="10" fill="rgba(99,102,241,0.08)" stroke="rgba(99,102,241,0.35)"/>
+  <text x="82" y="396" fill="#a5b4fc" font-size="12" font-weight="700">TIER 2</text>
+  <text x="82" y="414" fill="#c7d2fe" font-size="11.5">Private App</text>
+  <text x="82" y="430" fill="#64748b" font-size="10.5">10.20.10.0/24</text>
+  <text x="82" y="444" fill="#64748b" font-size="10.5">10.20.11.0/24</text>
+
+  <rect x="236" y="390" width="286" height="74" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+  <text x="379" y="420" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">ECS Fargate — Node.js API</text>
+  <text x="379" y="442" text-anchor="middle" fill="#c7d2fe" font-size="11">SG: ecs_sg (allows :3000 from alb_sg ONLY)</text>
+
+  <rect x="640" y="390" width="286" height="74" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+  <text x="783" y="420" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="700">ECS Fargate — Node.js API</text>
+  <text x="783" y="442" text-anchor="middle" fill="#c7d2fe" font-size="11">No Public IP • IAM Task Role • Auto Scaling</text>
+
+  <!-- ALB -> ECS arrows -->
+  <line x1="450" y1="314" x2="380" y2="386" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="560" y1="314" x2="720" y2="386" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="848" y1="390" x2="848" y2="318" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-amber)"/>
+
+  <!-- Tier 3: Private Data Subnets -->
+  <rect x="68" y="518" width="888" height="122" rx="10" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.35)"/>
+  <text x="82" y="548" fill="#6ee7b7" font-size="12" font-weight="700">TIER 3</text>
+  <text x="82" y="566" fill="#a7f3d0" font-size="11.5">Private Data</text>
+  <text x="82" y="582" fill="#64748b" font-size="10.5">10.20.20.0/24</text>
+  <text x="82" y="596" fill="#64748b" font-size="10.5">10.20.21.0/24</text>
+
+  <rect x="220" y="540" width="230" height="76" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <text x="335" y="570" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">RDS PostgreSQL Primary</text>
+  <text x="335" y="592" text-anchor="middle" fill="#6ee7b7" font-size="11">SG: db_sg (:5432 from ecs_sg ONLY)</text>
+
+  <rect x="520" y="540" width="220" height="76" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <text x="630" y="570" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">RDS Standby (Multi-AZ)</text>
+  <text x="630" y="592" text-anchor="middle" fill="#a7f3d0" font-size="11">Failover 60–120s (No Reads)</text>
+
+  <line x1="450" y1="578" x2="516" y2="578" stroke="#34d399" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="483" y="569" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="600">Sync</text>
+
+  <rect x="764" y="540" width="170" height="76" rx="10" fill="#3f1d2e" stroke="#fb7185" stroke-width="1.8"/>
+  <text x="849" y="570" text-anchor="middle" fill="#ffe4e6" font-size="13.5" font-weight="700">ElastiCache Redis</text>
+  <text x="849" y="592" text-anchor="middle" fill="#fda4af" font-size="11">allkeys-lfu • Encrypted</text>
+
+  <!-- ECS -> RDS & Redis -->
+  <line x1="335" y1="464" x2="335" y2="536" stroke="#34d399" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="783" y1="464" x2="830" y2="536" stroke="#34d399" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="690" y1="464" x2="380" y2="536" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arr-green)"/>
+
+  <!-- Right Managed AWS Services -->
+  <g transform="translate(1038,318)">
+    <rect x="0" y="0" width="205" height="90" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+    <text x="102" y="32" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Amazon S3</text>
+    <text x="102" y="52" text-anchor="middle" fill="#6ee7b7" font-size="11.5">Presigned Uploads &amp; Docs</text>
+    <text x="102" y="70" text-anchor="middle" fill="#a7f3d0" font-size="10.5">Block Public Access: ON</text>
+  </g>
+  <line x1="926" y1="418" x2="1034" y2="375" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <rect x="935" y="352" width="128" height="24" rx="6" fill="#065f46" stroke="#34d399" stroke-width="1"/>
+  <text x="999" y="368" text-anchor="middle" fill="#ecfdf5" font-size="10" font-weight="700">Free S3 VPC Endpoint</text>
+
+  <g transform="translate(1038,448)">
+    <rect x="0" y="0" width="205" height="84" rx="12" fill="#1e293b" stroke="#c084fc" stroke-width="1.8"/>
+    <text x="102" y="30" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Secrets Manager + SQS</text>
+    <text x="102" y="50" text-anchor="middle" fill="#d8b4fe" font-size="11">Auto-rotated DB Creds</text>
+    <text x="102" y="67" text-anchor="middle" fill="#94a3b8" font-size="10.5">Async Jobs + DLQ</text>
+  </g>
+
+  <g transform="translate(1038,564)">
+    <rect x="0" y="0" width="205" height="76" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="102" y="29" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">CloudWatch + OTel</text>
+    <text x="102" y="49" text-anchor="middle" fill="#7dd3fc" font-size="11">Logs • RED Metrics • Traces</text>
+    <text x="102" y="64" text-anchor="middle" fill="#94a3b8" font-size="10.5">Alarms on p99, 5xx &amp; DLQ</text>
+  </g>
+
+  <text x="640" y="700" text-anchor="middle" fill="#64748b" font-size="11.5">Key rule: Never expose RDS or Redis publicly. Route S3 traffic via the FREE Gateway Endpoint instead of NAT ($0.045/GB).</text>
+</svg>

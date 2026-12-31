@@ -1,0 +1,39 @@
+{
+  "name": "senior-backend-prep-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Company-agnostic interactive Senior Backend & AI-First Engineer (7 YoE, Node.js + AWS) Interview Prep Lab — runnable concurrency/caching/AI simulations, production infra configs, and deep-dive scenario guides.",
+  "scripts": {
+    "dev": "next dev -p 3005",
+    "build": "next build",
+    "start": "next start -p 3005",
+    "lint": "tsc --noEmit",
+    "lab:all": "node backend-lab/run-all.mjs",
+    "lab:race": "node backend-lab/01-race-condition-sim.mjs",
+    "lab:redis": "node backend-lab/02-redis-oom-sim.mjs",
+    "lab:ratelimit": "node backend-lab/03-rate-limiter-sim.mjs",
+    "lab:outbox": "node backend-lab/04-outbox-idempotency-sim.mjs",
+    "lab:eventloop": "node backend-lab/05-event-loop-backpressure.mjs",
+    "lab:ai": "node backend-lab/06-ai-rag-agent-lab.mjs",
+    "lab:edges": "node backend-lab/07-edge-cases-proof.mjs"
+  },
+  "dependencies": {
+    "highlight.js": "^11.13.0",
+    "lucide-react": "^0.511.0",
+    "mermaid": "^13.0.0",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3"
+  }
+}

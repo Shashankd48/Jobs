@@ -1,0 +1,64 @@
+# Optional REAL local infrastructure stack to practice production edge cases hands-on:
+#   docker compose -f docker-compose.lab.yml up -d
+#
+# Scenarios you can reproduce against real containers:
+# 1. PostgreSQL 16 race conditions (SELECT FOR UPDATE, optimistic locking, deadlocks, SKIP LOCKED)
+# 2. Redis 7 real OOM (capped at 16MB with maxmemory-policy noeviction — fill it and watch OOM errors!)
+# 3. Nginx reverse proxy routing + simulate Nginx outage (docker stop lab-nginx)
+#
+# Stop cleanly:
+#   docker compose -f docker-compose.lab.yml down -v
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lab-postgres
+    environment:
+      POSTGRES_USER: labuser
+      POSTGRES_PASSWORD: labpassword
+      POSTGRES_DB: interview_lab
+    ports:
+      - "5439:5432"
+    volumes:
+      - ./infra/sql/01-race-condition-postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labuser -d interview_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis-oom:
+    image: redis:7-alpine
+    container_name: lab-redis-oom
+    # Intentionally tiny maxmemory so you can trigger OOM in seconds!
+    command: >
+      redis-server
+      --maxmemory 16mb
+      --maxmemory-policy noeviction
+      --appendonly yes
+      --slowlog-log-slower-than 10000
+    ports:
+      - "6389:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: lab-nginx
+    ports:
+      - "8088:80"
+    volumes:
+      - ./infra/nginx/local-lab.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis-oom:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/nginx-health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
