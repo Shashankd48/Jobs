@@ -17,7 +17,8 @@
     "lab:ai": "node backend-lab/06-ai-rag-agent-lab.mjs",
     "lab:edges": "node backend-lab/07-edge-cases-proof.mjs",
     "lab:dsa": "node backend-lab/08-dsa-patterns.mjs",
-    "lab:coding": "node backend-lab/09-machine-coding.mjs"
+    "lab:coding": "node backend-lab/09-machine-coding.mjs",
+    "lab:bench": "node backend-lab/10-real-world-ds-benchmarks.mjs"
   },
   "dependencies": {
     "highlight.js": "^11.13.0",

@@ -357,6 +357,13 @@ export const SITE_CATEGORIES: SiteCategory[] = [
     diagram: DIAGRAMS.dsa,
     topics: [
       {
+        title: 'Real-World Data Structures: Which to Pick & System Impact',
+        description: 'Skip List (ZSET), LRU/LFU, Min-Heap, Radix Trie, Bloom Filter, HyperLogLog, B-Tree vs LSM-Tree & DAG — with real systems & measured wins.',
+        href: '/docs/25-real-world-data-structures-in-systems',
+        type: 'Production Guide',
+        readTime: '18 min',
+      },
+      {
         title: 'Practical Backend DSA Patterns (Node.js & JS)',
         description: 'Sliding Window, Min-Heap Top-K, Merge Intervals & sweep line, Kahn’s Topo Sort, Binary Search on Answer & Trie autocomplete.',
         href: '/docs/22-backend-dsa-patterns',
@@ -378,8 +385,8 @@ export const SITE_CATEGORIES: SiteCategory[] = [
         readTime: '15 min',
       },
       {
-        title: 'Runnable DSA & Coding Labs (VS Code View)',
-        description: 'Open 08-dsa-patterns.mjs and 09-machine-coding.mjs (run with `npm run lab:dsa` and `npm run lab:coding`).',
+        title: 'Runnable DSA, Coding & Benchmark Labs (VS Code View)',
+        description: 'Open 08-dsa-patterns.mjs, 09-machine-coding.mjs & 10-real-world-ds-benchmarks.mjs (run with `npm run lab:bench`).',
         href: '/code-vault',
         type: 'Code Vault',
       },

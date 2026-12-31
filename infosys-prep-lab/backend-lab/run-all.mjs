@@ -14,6 +14,7 @@ const labs = [
   '07-edge-cases-proof.mjs',
   '08-dsa-patterns.mjs',
   '09-machine-coding.mjs',
+  '10-real-world-ds-benchmarks.mjs',
 ];
 
 let failed = 0;
@@ -26,4 +27,4 @@ if (failed > 0) {
   console.error(`\n${failed} lab(s) failed.`);
   process.exit(1);
 }
-console.log('All 9 backend/AI/DSA labs passed cleanly!');
+console.log('All 10 backend/AI/DSA labs passed cleanly!');

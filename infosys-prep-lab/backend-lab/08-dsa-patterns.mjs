@@ -3,6 +3,8 @@
 // Run: node backend-lab/08-dsa-patterns.mjs
 // ============================================================================
 import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // 1. Sliding Window — Peak requests inside any windowMs span
 export function maxRequestsInWindow(timestamps, windowMs) {
@@ -168,7 +170,9 @@ class Trie {
   }
 }
 
-// --- Verify All 6 Patterns ---
+// --- Verify All 6 Patterns (only when executed directly) ---
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
 console.log('\n=== LAB 08: Practical Backend DSA Patterns ===\n');
 
 // [200, 950, 1050, 1100, 1150] all fall inside [200, 1200) -> 5 requests!
@@ -206,3 +210,4 @@ const trie = new Trie();
 assert.deepEqual(trie.startsWith('/api/o'), ['/api/orders', '/api/orders/bulk']);
 console.log('6. Trie prefix "/api/o"        :', trie.startsWith('/api/o'));
 console.log('\nAll 6 backend DSA proofs passed!\n');
+}

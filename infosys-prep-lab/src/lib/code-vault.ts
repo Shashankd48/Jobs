@@ -115,6 +115,12 @@ const DESCRIPTIONS: Record<string, { group: VaultFile['group']; language: string
     summary: '6 classic machine-coding drills with assertions: O(1) LRU TTL, Bounded Async Concurrency Pool, Retry w/ Full Jitter, Error-Isolated EventBus, Nested Transactional KV Store & Throttle.',
     runHint: 'npm run lab:coding',
   },
+  'backend-lab/10-real-world-ds-benchmarks.mjs': {
+    group: 'Node.js Labs',
+    language: 'javascript',
+    summary: 'Live before-vs-after system benchmarks: Array vs Set dedupe, Full Sort vs Min-Heap Top-K, Regex vs Trie route matching & Set vs Bloom Filter RAM/DB protection.',
+    runHint: 'npm run lab:bench',
+  },
   'infra/sql/01-race-condition-postgres.sql': {
     group: 'SQL & Locking',
     language: 'sql',

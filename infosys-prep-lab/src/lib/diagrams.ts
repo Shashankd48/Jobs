@@ -116,6 +116,7 @@ export const DOC_DIAGRAM_MAP: Record<string, DiagramMeta> = {
   '22-backend-dsa-patterns': DIAGRAMS.dsa,
   '23-machine-coding-drills': DIAGRAMS.dsa,
   '24-dsa-trees-graphs-dp-cheatsheet': DIAGRAMS.dsa,
+  '25-real-world-data-structures-in-systems': DIAGRAMS.dsa,
 };
 
 export const NOTE_DIAGRAM_MAP: Record<string, DiagramMeta> = {
