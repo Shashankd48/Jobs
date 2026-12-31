@@ -37,8 +37,8 @@ export interface NoteFull extends NoteMeta {
   rawContent: string;
 }
 
-// Reads directly from ../notes/ so there is ONE single source of truth!
-const NOTES_DIR = path.resolve(process.cwd(), '..', 'notes');
+// Reads from ./notes/ inside the project so Vercel/standalone repo builds are self-contained.
+const NOTES_DIR = path.join(process.cwd(), 'notes');
 
 function extractDifficulty(summary: string): { difficulty: NoteFlashcard['difficulty']; clean: string } {
   const s = summary.trim();
