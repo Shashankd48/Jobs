@@ -937,6 +937,175 @@ export const SCENARIO_CARDS: ScenarioCard[] = [
     followUp: 'How do you cap oversized SQL/tool responses so they don’t blow up the LLM context window?',
     docSlug: '17-mcp-servers-and-production-genai',
   },
+  // === 12 NEW DESIGN PATTERNS, SECURITY, PROD OPS & GAP-ANALYSIS Q&As (64 -> 76!) ===
+  {
+    id: 'pat-1',
+    category: 'Architecture & Lead',
+    difficulty: 'Senior',
+    question: 'Why can storing request state on a Singleton service in Node.js / NestJS cause a severe cross-user data leak?',
+    juniorTrap: 'Assuming Node.js runs one request completely from start to finish before starting the next.',
+    seniorAnswer:
+      'Singletons share ONE object instance across all concurrent requests! If you write `this.currentUser = req.user` before an `await db.query()`, Request B overwrites `this.currentUser` while Request A is suspended — so Request A returns Request B’s data! Keep Singletons strictly stateless (pools, clients, loggers) and store per-request context in **`AsyncLocalStorage`** (`nestjs-cls`) or pass `ctx` explicitly as a function argument.',
+    edgeCases: [
+      'Same bug hits module-level `let tenantId` variables in Express!',
+    ],
+    followUp: 'How does Dependency Injection make testing Singletons like `pg.Pool` or payment SDKs easy?',
+    docSlug: '18-design-patterns-for-backend-engineers',
+  },
+  {
+    id: 'pat-2',
+    category: 'Architecture & Lead',
+    difficulty: 'Senior',
+    question: 'Give real production examples of Adapter, Strategy, Decorator, and State Machine inside a Node.js/Express backend.',
+    juniorTrap: 'Reciting textbook Shape/Circle/Duck examples instead of real backend services.',
+    seniorAnswer:
+      '**Adapter (ACL):** wrapping Stripe/Razorpay or Bedrock/OpenAI behind `PaymentPort` / `LlmPort` so vendor SDK changes stay in 1 file. **Strategy:** swapping pricing/discount rules, rate-limit algorithms, or LLM routing tiers cleanly by config. **Decorator:** composable wrappers like `withRetry()`, `withTimeout()`, `@UseGuards()`, or caching middleware. **State Machine:** explicit legal order transitions (`PENDING → CONFIRMED → SHIPPED`), blocking impossible jumps like `CANCELLED → DELIVERED`!',
+    edgeCases: [
+      'Don’t wrap a 1-line `findById` in 5 abstraction layers — apply patterns only where change/complexity actually lives.',
+    ],
+    followUp: 'How is Unit of Work paired with Repository when creating an order + outbox event together?',
+    docSlug: '18-design-patterns-for-backend-engineers',
+  },
+  {
+    id: 'pat-3',
+    category: 'Architecture & Lead',
+    difficulty: 'Lead',
+    question: 'When should you adopt CQRS — and what is the biggest trap teams underestimate?',
+    juniorTrap: 'Using CQRS + Event Sourcing on a standard CRUD SaaS app because it sounds scalable.',
+    seniorAnswer:
+      'Adopt CQRS only when normalized write consistency and heavy read/search/analytics shapes diverge sharply — e.g., **PostgreSQL** handles transactional checkout writes, while **OpenSearch** or **ClickHouse** serves faceted search/BI dashboards asynchronously via Outbox/CDC. The biggest trap is **eventual consistency lag** (user updates record and refreshes search before projection finishes!) plus duplicate/out-of-order projector bugs.',
+    edgeCases: [
+      'Make projectors idempotent using entity `version` / event sequence numbers.',
+    ],
+    followUp: 'How do you handle "read-your-own-writes" after updating an item indexed in OpenSearch?',
+    docSlug: '18-design-patterns-for-backend-engineers',
+  },
+  {
+    id: 'sec-3',
+    category: 'Security',
+    difficulty: 'Senior',
+    question: 'What is Mass Assignment, and how does one lazy Express line let any user become an Admin?',
+    juniorTrap: 'Thinking hiding the `role` input field in the React form protects the backend.',
+    seniorAnswer:
+      'Calling `User.updateOne({ _id }, { $set: req.body })` lets attackers send `{ "role": "ADMIN", "isPaid": true }` directly via `curl` and overwrite protected columns! Always parse input through a strict **Zod `.strict()`** (or DTO `whitelist: true`) allowlist and pick only explicitly editable fields (`{ name, bio }`).',
+    edgeCases: [
+      'Same vulnerability exists in TypeORM/Prisma `repository.save(req.body)` if DTOs aren’t strictly validated!',
+    ],
+    followUp: 'How does BFLA (Broken Function-Level Auth) differ from BOLA/IDOR?',
+    docSlug: '19-security-risks-and-fixes-handbook',
+  },
+  {
+    id: 'sec-4',
+    category: 'Security',
+    difficulty: 'Lead',
+    question: 'Explain Prototype Pollution and ReDoS — two JavaScript/Node.js-specific security attacks.',
+    juniorTrap: 'Thinking security risks are only SQL injection and XSS.',
+    seniorAnswer:
+      '**Prototype Pollution:** deep-merging untrusted JSON containing `__proto__`, `constructor`, or `prototype` mutates `Object.prototype` across the ENTIRE Node process (e.g., setting `isAdmin: true` globally!). Fix with Zod strict schemas, rejecting banned keys, and using `Map` / `Object.create(null)`. **ReDoS:** evil input against nested regex quantifiers like `/^(a+)+$/` locks Node’s single event loop at 100% CPU! Fix by capping input lengths, auditing regexes, or using linear-time **`re2`**.',
+    edgeCases: [
+      'A single ReDoS request freezes `/health` probes too — Kubernetes kills the healthy pod!',
+    ],
+    followUp: 'How do you safely handle user-supplied filenames in `res.sendFile()` and CLI commands?',
+    docSlug: '19-security-risks-and-fixes-handbook',
+  },
+  {
+    id: 'sec-5',
+    category: 'Security',
+    difficulty: 'Senior',
+    question: 'An engineer accidentally committed an AWS Secret Key to a private GitHub repo for 90 seconds, then deleted it in the next commit. What do you do?',
+    juniorTrap: 'Thinking `git revert` or force-pushing removes the risk completely.',
+    seniorAnswer:
+      'Treat the key as **100% compromised immediately** — it lives in Git history, local clones, and possibly CI logs! **1. Immediately revoke/rotate the key in IAM.** **2. Audit CloudTrail** for any API calls made with that key during the exposure window. **3. Check least-privilege blast radius.** **4. Only then scrub Git history (`git filter-repo`), enable `gitleaks` pre-commit + GitHub Secret Scanning Push Protection, and move to OIDC/IAM Roles so static keys stop existing!**',
+    edgeCases: [
+      'Same protocol applies to `.env`, Stripe live keys, JWT private keys, and database passwords!',
+    ],
+    followUp: 'How do you reduce npm supply-chain risk in Docker and CI builds?',
+    docSlug: '19-security-risks-and-fixes-handbook',
+  },
+  {
+    id: 'sec-6',
+    category: 'Security',
+    difficulty: 'Senior',
+    question: 'Why must password hashing use `Argon2id` or `bcrypt` instead of fast `SHA-256` — and why use `timingSafeEqual` for API keys/HMAC?',
+    juniorTrap: 'Adding a random salt to `SHA-256` and calling it secure.',
+    seniorAnswer:
+      'GPUs compute **billions of SHA-256 hashes per second**, cracking leaked salted hashes offline quickly! **`Argon2id`** (memory-hard) and **`bcrypt`** (adaptive work factor) are intentionally slow/expensive per guess. For comparing HMAC signatures or tokens, plain `===` returns early on the first mismatched byte — leaking prefix length via microsecond timing side channels! Use **`crypto.timingSafeEqual()`** on equal-length Buffers.',
+    edgeCases: [
+      'Don’t run `bcrypt.hashSync()` on Node’s main event loop — use async `bcrypt.hash()` (runs in libuv pool) and tune cost so login takes ~100–250ms.',
+    ],
+    followUp: 'Why is `Math.random()` unsafe for 6-digit OTPs and password-reset tokens?',
+    docSlug: '19-security-risks-and-fixes-handbook',
+  },
+  {
+    id: 'ops-1',
+    category: 'Nginx & DevOps',
+    difficulty: 'Lead',
+    question: 'How do you rotate a JWT signing key or Stripe/webhook HMAC secret in production without logging users out or dropping webhooks?',
+    juniorTrap: 'Replacing the env var directly and restarting all pods at once.',
+    seniorAnswer:
+      'Use **Dual-Key Rotation**: add the new key (`kid: v2`) alongside `kid: v1` in JWKS / verification config. First deploy with signing switched to `v2` while verification accepts **`[v2, v1]`**. Wait longer than the max token TTL (or webhook retry window, e.g., 24h), verify zero hits on `v1`, then remove `v1`. Zero downtime, zero forced logouts, zero failed webhooks!',
+    edgeCases: [
+      'Always validate required secrets at boot via Zod so a typo fails the deploy health check immediately instead of 2 hours later!',
+    ],
+    followUp: 'Why should you build a Docker image ONCE and promote the same `git-sha` digest from Staging to Production?',
+    docSlug: '20-managing-production-environments',
+  },
+  {
+    id: 'ops-2',
+    category: 'Nginx & DevOps',
+    difficulty: 'Senior',
+    question: 'Your team gets paged 15 times a week for `CPU > 80%`, everyone ignores alerts, and then a real 30-minute outage goes unnoticed! How do you fix production alerting?',
+    juniorTrap: 'Bumping the CPU threshold from 80% to 92%.',
+    seniorAnswer:
+      'Shift from noisy **cause-based alerts** to **symptom-based SLO burn-rate alerts**! Page humans ONLY when users actually feel pain (fast error-budget burn on `5xx`, p99 latency breach, checkout orders/min drop, DLQ growing, disk/inode > 90% filling fast). Move `CPU > 75%` to dashboards/tickets for capacity planning, attach a **Runbook URL** to every paging alert, and review alert noise after every on-call shift!',
+    edgeCases: [
+      'Users can suffer 100% outage at 5% CPU (deadlock, DB pool leak, bad DNS, Redis OOM)!',
+    ],
+    followUp: 'Explain the 3 Incident Command roles during a SEV1 production outage.',
+    docSlug: '20-managing-production-environments',
+  },
+  {
+    id: 'ops-3',
+    category: 'Nginx & DevOps',
+    difficulty: 'Lead',
+    question: 'A junior dev asks: "We have automated daily RDS backups enabled — we’re totally safe, right?" How do you respond?',
+    juniorTrap: 'Agreeing that enabled automated snapshots guarantee disaster recovery.',
+    seniorAnswer:
+      '**An untested backup is NOT a backup!** Require: (1) continuous **PITR (Point-In-Time Recovery)** + cross-region backup copy for ransomware/region DR, (2) `deletion_protection = true`, (3) **quarterly Restore GameDay drills** restoring a real snapshot into an isolated account to verify checksums and measure actual **RTO** and **RPO** — because permissions, KMS keys, or corrupted backups only reveal themselves during a real restore!',
+    edgeCases: [
+      'Also keep **Staging on anonymized data**, never raw unmasked production PII backups!',
+    ],
+    followUp: 'Explain the 4 types of `k6` load tests (Load, Stress, Spike, Soak) and what bug each catches.',
+    docSlug: '20-managing-production-environments',
+  },
+  {
+    id: 'gap-1',
+    category: 'Distributed',
+    difficulty: 'Lead',
+    question: 'With naive `hash(key) % N` sharding across 4 Redis nodes, adding a 5th node triggers a massive database spike. Why — and how does Consistent Hashing fix it?',
+    juniorTrap: 'Saying adding more Redis nodes always reduces DB load immediately.',
+    seniorAnswer:
+      'Changing `N` from `4 → 5` alters the modulo result for **~80% of all keys**, invalidating nearly the entire cache at once! **Consistent Hashing** maps both servers and keys onto a virtual `0..2³²` ring; each key goes clockwise to the next node. Adding 1 node only remaps **`~1/N` (20%)** of keys — and **virtual nodes (vnodes)** keep load balanced evenly across nodes!',
+    edgeCases: [
+      'Hot celebrity keys still hit 1 shard even with vnodes — replicate hot keys into local L1 cache or shard key suffixes.',
+    ],
+    followUp: 'How do Bloom Filters and HyperLogLog save gigabytes of Redis memory?',
+    docSlug: '21-gap-analysis-and-missing-topics',
+  },
+  {
+    id: 'gap-2',
+    category: 'Edge Cases',
+    difficulty: 'Lead',
+    question: 'Using Little’s Law, your API serves 400 RPS cleanly at 25ms latency. Suddenly a third-party API slows to 1.5s — what happens to concurrency and why do healthy pods crash?',
+    juniorTrap: 'Assuming RPS stayed constant so server load stayed constant too.',
+    seniorAnswer:
+      'By **Little’s Law (`L = λ × W`)**: at `25ms`, concurrency is `400 × 0.025 = 10` in-flight requests. At `1.5s`, concurrency explodes **60×** to `400 × 1.5 = 600` simultaneous open sockets & DB/pool waiters! That instantly exhausts connection pools, HTTP agents, and container RAM. Stop it with **tight timeouts, circuit breakers, bulkheads, and early load shedding (`503`)**!',
+    edgeCases: [
+      'Always test slow-dependency latency spikes in `k6` stress tests before major launches!',
+    ],
+    followUp: 'When should you move heavy aggregations from PostgreSQL (OLTP) to ClickHouse/Athena (OLAP)?',
+    docSlug: '21-gap-analysis-and-missing-topics',
+  },
 ];
 
 export const SCENARIO_CATEGORIES: ScenarioCategory[] = [

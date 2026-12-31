@@ -63,6 +63,30 @@ export const DIAGRAMS: Record<string, DiagramMeta> = {
       'The Agent Orchestrator runs a bounded loop (maxSteps, dollar budget, timeout). Every tool call passes Zod argument validation and injects tenantId strictly from the verified JWT server-side. High-risk writes pause at HITL approval, while read-only lookups talk over JSON-RPC 2.0 to isolated, scoped MCP servers with 8KB output caps and audit logging.',
     href: '/docs/17-mcp-servers-and-production-genai',
   },
+  patterns: {
+    src: '/images/design-patterns-map.svg',
+    title: 'Popular Backend Design Patterns Map',
+    alt: 'Four-column backend design patterns map covering Creational, Structural, Behavioral, and Enterprise/Cloud architecture patterns mapped to Node.js and Express',
+    caption:
+      'Patterns grouped by the problem they solve: Creational (setup & DI), Structural (wrapping 3rd-party SDKs, retries, repositories), Behavioral (middleware chains, strategies, state machines, pub-sub), and Enterprise/Cloud (Outbox, CQRS, BFF, Strangler Fig).',
+    href: '/docs/18-design-patterns-for-backend-engineers',
+  },
+  security: {
+    src: '/images/security-defense-layers.svg',
+    title: 'Defense-in-Depth Security Architecture (6 Layers)',
+    alt: 'Six-layer defense-in-depth security diagram covering Edge/WAF/TLS, Identity/JWT, Input Validation, Authorization/SSRF, Data/KMS/RLS, and AI/Supply Chain',
+    caption:
+      'Assumes any single check can fail: Edge drops DDoS/bots, Auth verifies pinned RS256 JWTs + rotation, Input blocks mass assignment & bombs, App enforces CASL/IMDSv2, Data protects via parameterized SQL & KMS encryption, and CI secures AI tools & npm dependencies.',
+    href: '/docs/19-security-risks-and-fixes-handbook',
+  },
+  prodops: {
+    src: '/images/production-ops-lifecycle.svg',
+    title: 'Production Environment Management & Release Lifecycle',
+    alt: 'End-to-end production operations lifecycle diagram showing Dev, CI Gates, Staging, Production canary/auto-rollback, and 4 Day-2 ops pillars',
+    caption:
+      'Separate AWS accounts for Dev, Staging, and Production with zero shared databases or secrets. Build one immutable git-sha image, promote through CI security gates and anonymized Staging, roll out via Canary + Feature Flags with auto-rollback, and run PITR restore drills, burn-rate SLO alerts, and k6 load tests.',
+    href: '/docs/20-managing-production-environments',
+  },
 };
 
 export const DOC_DIAGRAM_MAP: Record<string, DiagramMeta> = {
@@ -71,11 +95,16 @@ export const DOC_DIAGRAM_MAP: Record<string, DiagramMeta> = {
   '03-nginx-outage-and-networking': DIAGRAMS.nginx,
   '04-nodejs-internals-and-performance': DIAGRAMS.eventloop,
   '07-aws-cloud-architecture': DIAGRAMS.aws,
+  '08-devops-docker-cicd-observability': DIAGRAMS.prodops,
+  '09-security-auth-and-api-hardening': DIAGRAMS.security,
   '10-ai-first-backend-engineering': DIAGRAMS.rag,
   '14-llm-fundamentals-and-integration': DIAGRAMS.rag,
   '15-rag-deep-dive-pgvector-and-evals': DIAGRAMS.rag,
   '16-ai-agents-tool-calling-and-memory': DIAGRAMS.mcp,
   '17-mcp-servers-and-production-genai': DIAGRAMS.mcp,
+  '18-design-patterns-for-backend-engineers': DIAGRAMS.patterns,
+  '19-security-risks-and-fixes-handbook': DIAGRAMS.security,
+  '20-managing-production-environments': DIAGRAMS.prodops,
 };
 
 export const NOTE_DIAGRAM_MAP: Record<string, DiagramMeta> = {

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="sec-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="700" fill="#0f172a"/>
+  <text x="640" y="40" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">Defense-in-Depth Security Layers &amp; Threat Mitigation</text>
+  <text x="640" y="64" text-anchor="middle" fill="#94a3b8" font-size="13">Never rely on one single check — if one layer fails, the next layer stops the breach</text>
+
+  <!-- 6 Layered Shields -->
+  <g transform="translate(52,108)">
+    <!-- Layer 1 -->
+    <rect x="0" y="0" width="174" height="390" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+    <text x="87" y="28" text-anchor="middle" fill="#c7d2fe" font-size="11.5" font-weight="700">LAYER 1 • EDGE</text>
+    <text x="87" y="50" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">CDN / WAF / TLS</text>
+    <line x1="16" y1="68" x2="158" y2="68" stroke="#475569"/>
+    <text x="16" y="96" fill="#fda4af" font-size="10.5" font-weight="700">BLOCKS:</text>
+    <text x="16" y="116" fill="#e2e8f0" font-size="11">• DDoS &amp; bot floods</text>
+    <text x="16" y="136" fill="#e2e8f0" font-size="11">• MITM / TLS 1.0–1.1</text>
+    <text x="16" y="156" fill="#e2e8f0" font-size="11">• Clickjacking / MIME</text>
+    <text x="16" y="192" fill="#6ee7b7" font-size="10.5" font-weight="700">FIXES:</text>
+    <text x="16" y="212" fill="#cbd5e1" font-size="10.8">• AWS WAF + Shield</text>
+    <text x="16" y="232" fill="#cbd5e1" font-size="10.8">• TLS 1.2 / 1.3 + HSTS</text>
+    <text x="16" y="252" fill="#cbd5e1" font-size="10.8">• CSP &amp; X-Frame DENY</text>
+    <text x="16" y="272" fill="#cbd5e1" font-size="10.8">• Vary: Origin (CORS)</text>
+    <text x="16" y="292" fill="#cbd5e1" font-size="10.8">• Rate limit by IP</text>
+    <text x="16" y="348" fill="#94a3b8" font-size="10">Drop bad traffic before</text>
+    <text x="16" y="364" fill="#94a3b8" font-size="10">it touches Node.js RAM</text>
+
+    <line x1="174" y1="195" x2="196" y2="195" stroke="#38bdf8" stroke-width="2" marker-end="url(#sec-arr)"/>
+
+    <!-- Layer 2 -->
+    <rect x="200" y="0" width="174" height="390" rx="12" fill="#0f2942" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="287" y="28" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">LAYER 2 • AUTH</text>
+    <text x="287" y="50" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Identity &amp; Tokens</text>
+    <line x1="216" y1="68" x2="358" y2="68" stroke="#475569"/>
+    <text x="216" y="96" fill="#fda4af" font-size="10.5" font-weight="700">BLOCKS:</text>
+    <text x="216" y="116" fill="#e2e8f0" font-size="11">• Credential stuffing</text>
+    <text x="216" y="136" fill="#e2e8f0" font-size="11">• JWT alg:none / theft</text>
+    <text x="216" y="156" fill="#e2e8f0" font-size="11">• CSRF &amp; Replay</text>
+    <text x="216" y="192" fill="#6ee7b7" font-size="10.5" font-weight="700">FIXES:</text>
+    <text x="216" y="212" fill="#cbd5e1" font-size="10.8">• RS256 pinned (10m)</text>
+    <text x="216" y="232" fill="#cbd5e1" font-size="10.8">• Refresh family rotate</text>
+    <text x="216" y="252" fill="#cbd5e1" font-size="10.8">• HttpOnly SameSite</text>
+    <text x="216" y="272" fill="#cbd5e1" font-size="10.8">• OAuth2 + PKCE + state</text>
+    <text x="216" y="292" fill="#cbd5e1" font-size="10.8">• Argon2id + 2FA/TOTP</text>
+    <text x="216" y="348" fill="#94a3b8" font-size="10">Revoke whole token</text>
+    <text x="216" y="364" fill="#94a3b8" font-size="10">family on reuse alert</text>
+
+    <line x1="374" y1="195" x2="396" y2="195" stroke="#38bdf8" stroke-width="2" marker-end="url(#sec-arr)"/>
+
+    <!-- Layer 3 -->
+    <rect x="400" y="0" width="174" height="390" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+    <text x="487" y="28" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="700">LAYER 3 • INPUT</text>
+    <text x="487" y="50" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Validation &amp; Limits</text>
+    <line x1="416" y1="68" x2="558" y2="68" stroke="#475569"/>
+    <text x="416" y="96" fill="#fda4af" font-size="10.5" font-weight="700">BLOCKS:</text>
+    <text x="416" y="116" fill="#e2e8f0" font-size="11">• Mass assignment</text>
+    <text x="416" y="136" fill="#e2e8f0" font-size="11">• Prototype pollution</text>
+    <text x="416" y="156" fill="#e2e8f0" font-size="11">• ReDoS &amp; Zip Bombs</text>
+    <text x="416" y="192" fill="#6ee7b7" font-size="10.5" font-weight="700">FIXES:</text>
+    <text x="416" y="212" fill="#cbd5e1" font-size="10.8">• Zod .strict() schemas</text>
+    <text x="416" y="232" fill="#cbd5e1" font-size="10.8">• json({ limit: '1mb' })</text>
+    <text x="416" y="252" fill="#cbd5e1" font-size="10.8">• Strip __proto__ keys</text>
+    <text x="416" y="272" fill="#cbd5e1" font-size="10.8">• Raw body HMAC check</text>
+    <text x="416" y="292" fill="#cbd5e1" font-size="10.8">• Magic bytes + ClamAV</text>
+    <text x="416" y="348" fill="#94a3b8" font-size="10">Reject bad payloads</text>
+    <text x="416" y="364" fill="#94a3b8" font-size="10">before business logic</text>
+
+    <line x1="574" y1="195" x2="596" y2="195" stroke="#38bdf8" stroke-width="2" marker-end="url(#sec-arr)"/>
+
+    <!-- Layer 4 -->
+    <rect x="600" y="0" width="174" height="390" rx="12" fill="#3f2d0f" stroke="#fbbf24" stroke-width="1.8"/>
+    <text x="687" y="28" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700">LAYER 4 • APP</text>
+    <text x="687" y="50" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">AuthZ &amp; Outbound</text>
+    <line x1="616" y1="68" x2="758" y2="68" stroke="#475569"/>
+    <text x="616" y="96" fill="#fda4af" font-size="10.5" font-weight="700">BLOCKS:</text>
+    <text x="616" y="116" fill="#e2e8f0" font-size="11">• BOLA / IDOR &amp; BFLA</text>
+    <text x="616" y="136" fill="#e2e8f0" font-size="11">• SSRF (169.254.169.254)</text>
+    <text x="616" y="156" fill="#e2e8f0" font-size="11">• Cmd / Path traversal</text>
+    <text x="616" y="192" fill="#6ee7b7" font-size="10.5" font-weight="700">FIXES:</text>
+    <text x="616" y="212" fill="#cbd5e1" font-size="10.8">• CASL ABAC policies</text>
+    <text x="616" y="232" fill="#cbd5e1" font-size="10.8">• IMDSv2 + CIDR block</text>
+    <text x="616" y="252" fill="#cbd5e1" font-size="10.8">• spawn() not exec()</text>
+    <text x="616" y="272" fill="#cbd5e1" font-size="10.8">• timingSafeEqual()</text>
+    <text x="616" y="292" fill="#cbd5e1" font-size="10.8">• CSV formula prefix</text>
+    <text x="616" y="348" fill="#94a3b8" font-size="10">Check ownership on</text>
+    <text x="616" y="364" fill="#94a3b8" font-size="10">every single action</text>
+
+    <line x1="774" y1="195" x2="796" y2="195" stroke="#38bdf8" stroke-width="2" marker-end="url(#sec-arr)"/>
+
+    <!-- Layer 5 -->
+    <rect x="800" y="0" width="174" height="390" rx="12" fill="#2d1f3a" stroke="#c084fc" stroke-width="1.8"/>
+    <text x="887" y="28" text-anchor="middle" fill="#d8b4fe" font-size="11.5" font-weight="700">LAYER 5 • DATA</text>
+    <text x="887" y="50" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">DB, Secrets &amp; KMS</text>
+    <line x1="816" y1="68" x2="958" y2="68" stroke="#475569"/>
+    <text x="816" y="96" fill="#fda4af" font-size="10.5" font-weight="700">BLOCKS:</text>
+    <text x="816" y="116" fill="#e2e8f0" font-size="11">• SQL &amp; NoSQL injection</text>
+    <text x="816" y="136" fill="#e2e8f0" font-size="11">• Cross-tenant leaks</text>
+    <text x="816" y="156" fill="#e2e8f0" font-size="11">• Leaked DB backups</text>
+    <text x="816" y="192" fill="#6ee7b7" font-size="10.5" font-weight="700">FIXES:</text>
+    <text x="816" y="212" fill="#cbd5e1" font-size="10.8">• Parameterized $1 SQL</text>
+    <text x="816" y="232" fill="#cbd5e1" font-size="10.8">• Postgres RLS / DB/ten</text>
+    <text x="816" y="252" fill="#cbd5e1" font-size="10.8">• KMS envelope encrypt</text>
+    <text x="816" y="272" fill="#cbd5e1" font-size="10.8">• Secrets Mgr rotation</text>
+    <text x="816" y="292" fill="#cbd5e1" font-size="10.8">• No keys in Git / env</text>
+    <text x="816" y="348" fill="#94a3b8" font-size="10">Crypto-shred PII for</text>
+    <text x="816" y="364" fill="#94a3b8" font-size="10">GDPR + audit logs</text>
+
+    <line x1="974" y1="195" x2="996" y2="195" stroke="#38bdf8" stroke-width="2" marker-end="url(#sec-arr)"/>
+
+    <!-- Layer 6 -->
+    <rect x="1000" y="0" width="176" height="390" rx="12" fill="#3b1d2e" stroke="#fb7185" stroke-width="1.8"/>
+    <text x="1088" y="28" text-anchor="middle" fill="#fda4af" font-size="11.5" font-weight="700">LAYER 6 • AI &amp; CI</text>
+    <text x="1088" y="50" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">LLMs &amp; Supply Chain</text>
+    <line x1="1016" y1="68" x2="1160" y2="68" stroke="#475569"/>
+    <text x="1016" y="96" fill="#fda4af" font-size="10.5" font-weight="700">BLOCKS:</text>
+    <text x="1016" y="116" fill="#e2e8f0" font-size="11">• Prompt injection</text>
+    <text x="1016" y="136" fill="#e2e8f0" font-size="11">• MCP tool poisoning</text>
+    <text x="1016" y="156" fill="#e2e8f0" font-size="11">• Malicious npm pkgs</text>
+    <text x="1016" y="192" fill="#6ee7b7" font-size="10.5" font-weight="700">FIXES:</text>
+    <text x="1016" y="212" fill="#cbd5e1" font-size="10.8">• RAG ACL pre-filter</text>
+    <text x="1016" y="232" fill="#cbd5e1" font-size="10.8">• HITL tool approvals</text>
+    <text x="1016" y="252" fill="#cbd5e1" font-size="10.8">• npm ci + Trivy scan</text>
+    <text x="1016" y="272" fill="#cbd5e1" font-size="10.8">• gitleaks + Semgrep</text>
+    <text x="1016" y="292" fill="#cbd5e1" font-size="10.8">• Non-root containers</text>
+    <text x="1016" y="348" fill="#94a3b8" font-size="10">Pin SHAs &amp; audit</text>
+    <text x="1016" y="364" fill="#94a3b8" font-size="10">every dependency</text>
+  </g>
+
+  <!-- Cross-cutting bar -->
+  <rect x="52" y="534" width="1176" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.6"/>
+  <text x="640" y="566" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Cross-Cutting:  Audit Logs  •  Anomaly Detection  •  Least-Privilege IAM  •  Secret Rotation  •  Regular Patching</text>
+  <text x="640" y="592" text-anchor="middle" fill="#94a3b8" font-size="12">Security rule #1: Never log passwords, JWTs, API keys, webhook secrets, or raw PII (redact automatically in pino / OpenTelemetry).</text>
+
+  <text x="640" y="660" text-anchor="middle" fill="#64748b" font-size="12">Assumes breach mentality: keep blast radius tiny via private subnets, short-lived credentials, per-tenant isolation &amp; read-only roles.</text>
+</svg>

@@ -126,7 +126,7 @@ export function AppShell({
               className={linkCls(pathname.startsWith('/scenarios'))}
             >
               <ListChecks className="h-4 w-4 shrink-0" />
-              <span>All 64 Interview Q&As</span>
+              <span>All 76 Interview Q&As</span>
             </Link>
             <Link
               href="/notes"

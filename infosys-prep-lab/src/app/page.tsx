@@ -36,7 +36,10 @@ export default function HomePage() {
           Backend Engineering Documentation
         </h1>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-400">
-          Choose a category below to open its full list of topics, detailed study notes, diagrams, edge cases, and code examples.
+          Choose a category below to open its full list of topics, detailed study notes, diagrams, edge cases, and code examples.{' '}
+          <Link href="/docs/21-gap-analysis-and-missing-topics" className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">
+            See 7-YoE Gap Analysis &amp; Focus Priorities →
+          </Link>
         </p>
       </header>
 
@@ -123,7 +126,7 @@ export default function HomePage() {
           >
             <ListChecks className="h-5 w-5 text-emerald-400" />
             <h3 className="mt-3 text-sm font-semibold text-white group-hover:text-cyan-200">
-              All 64 Interview Q&As
+              All 76 Interview Q&As
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
               Searchable written Q&A bank with common mistakes, production answers, and edge cases.

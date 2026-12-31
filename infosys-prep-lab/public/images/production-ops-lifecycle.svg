@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="ops-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ops-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="700" fill="#0f172a"/>
+  <text x="640" y="40" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">Production Environment Management &amp; Release Lifecycle</text>
+  <text x="640" y="64" text-anchor="middle" fill="#94a3b8" font-size="13">How senior engineers ship fast AND sleep soundly — isolation, safe rollouts, SLOs, backups &amp; recovery</text>
+
+  <!-- Row 1: Isolated Environments -->
+  <text x="52" y="108" fill="#7dd3fc" font-size="12" font-weight="700">1. STRICT ENVIRONMENT ISOLATION (Separate AWS Accounts — ZERO Shared DBs or Secrets!)</text>
+
+  <rect x="52" y="122" width="260" height="104" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="182" y="150" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">DEV (Sandbox)</text>
+  <text x="182" y="172" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Synthetic seed data only</text>
+  <text x="182" y="191" text-anchor="middle" fill="#94a3b8" font-size="11">Feature branches • Cheap tier</text>
+  <text x="182" y="210" text-anchor="middle" fill="#94a3b8" font-size="10.5">Auto-destroy idle envs nightly</text>
+
+  <line x1="312" y1="174" x2="366" y2="174" stroke="#38bdf8" stroke-width="2" marker-end="url(#ops-arr)"/>
+  <text x="339" y="164" text-anchor="middle" fill="#7dd3fc" font-size="10">PR Merge</text>
+
+  <rect x="370" y="122" width="270" height="104" rx="12" fill="#0f2942" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="505" y="150" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">CI Quality &amp; Security Gates</text>
+  <text x="505" y="172" text-anchor="middle" fill="#bae6fd" font-size="11.5">Lint • tsc • Unit + Testcontainers</text>
+  <text x="505" y="191" text-anchor="middle" fill="#bae6fd" font-size="11.5">gitleaks • Trivy • Semgrep • Evals</text>
+  <text x="505" y="210" text-anchor="middle" fill="#7dd3fc" font-size="10.5">Build ONCE (immutable git-sha tag)</text>
+
+  <line x1="640" y1="174" x2="692" y2="174" stroke="#38bdf8" stroke-width="2" marker-end="url(#ops-arr)"/>
+  <text x="666" y="164" text-anchor="middle" fill="#7dd3fc" font-size="10">Promote</text>
+
+  <rect x="696" y="122" width="250" height="104" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+  <text x="821" y="150" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">STAGING (Prod Mirror)</text>
+  <text x="821" y="172" text-anchor="middle" fill="#c7d2fe" font-size="11.5">Anonymized data (NO raw PII!)</text>
+  <text x="821" y="191" text-anchor="middle" fill="#c7d2fe" font-size="11.5">Same IaC/VPC/TLS/Probes</text>
+  <text x="821" y="210" text-anchor="middle" fill="#a5b4fc" font-size="10.5">Smoke + E2E + k6 load + Mig test</text>
+
+  <line x1="946" y1="174" x2="998" y2="174" stroke="#38bdf8" stroke-width="2" marker-end="url(#ops-arr)"/>
+  <text x="972" y="164" text-anchor="middle" fill="#7dd3fc" font-size="10">Approve</text>
+
+  <rect x="1002" y="122" width="226" height="104" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <text x="1115" y="150" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">PRODUCTION</text>
+  <text x="1115" y="172" text-anchor="middle" fill="#a7f3d0" font-size="11.5">Canary: 5% -&gt; 25% -&gt; 100%</text>
+  <text x="1115" y="191" text-anchor="middle" fill="#a7f3d0" font-size="11.5">Feature Flags + OIDC Deploy</text>
+  <text x="1115" y="210" text-anchor="middle" fill="#6ee7b7" font-size="10.5">Break-glass JIT SSH/DB only</text>
+
+  <!-- Auto rollback loop -->
+  <path d="M 1115 226 L 1115 270 L 821 270 L 821 232" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ops-red)"/>
+  <rect x="868" y="256" width="205" height="26" rx="6" fill="#4c0519" stroke="#fb7185"/>
+  <text x="970" y="273" text-anchor="middle" fill="#fecdd3" font-size="10.5" font-weight="700">Auto-Rollback if 5xx &gt; 1% or p99 spikes</text>
+
+  <!-- Row 2: 4 Core Day-2 Operations Pillars -->
+  <text x="52" y="318" fill="#fde68a" font-size="12" font-weight="700">2. DAY-2 PRODUCTION OPERATIONS (What Keeps Uptime at 99.95%)</text>
+
+  <rect x="52" y="336" width="278" height="218" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="72" y="366" fill="#7dd3fc" font-size="14" font-weight="700">Config &amp; Secrets Lifecycle</text>
+  <text x="72" y="394" fill="#cbd5e1" font-size="12">• Validate env vars at boot (Zod)</text>
+  <text x="72" y="418" fill="#cbd5e1" font-size="12">• Secrets Manager (auto-rotate RDS)</text>
+  <text x="72" y="442" fill="#cbd5e1" font-size="12">• Dual-key zero-downtime JWT</text>
+  <text x="72" y="460" fill="#94a3b8" font-size="11">  &amp; webhook secret rotation</text>
+  <text x="72" y="486" fill="#cbd5e1" font-size="12">• Separate config from image build</text>
+  <text x="72" y="510" fill="#cbd5e1" font-size="12">• Terraform/IaC drift checks</text>
+  <text x="72" y="534" fill="#64748b" font-size="10.5">Never SSH-edit prod files by hand</text>
+
+  <rect x="352" y="336" width="278" height="218" rx="12" fill="#0b1220" stroke="#34d399" stroke-width="1.6"/>
+  <text x="372" y="366" fill="#6ee7b7" font-size="14" font-weight="700">Database &amp; DR Safety</text>
+  <text x="372" y="394" fill="#cbd5e1" font-size="12">• Expand &amp; Contract migrations</text>
+  <text x="372" y="418" fill="#cbd5e1" font-size="12">• lock_timeout = '2s' in DDL</text>
+  <text x="372" y="442" fill="#cbd5e1" font-size="12">• Automated backups + PITR</text>
+  <text x="372" y="466" fill="#cbd5e1" font-size="12">• Quarterly RESTORE drills!</text>
+  <text x="372" y="490" fill="#cbd5e1" font-size="12">• Read-only prod role default</text>
+  <text x="372" y="514" fill="#cbd5e1" font-size="12">• deletion_protection = true</text>
+  <text x="372" y="534" fill="#64748b" font-size="10.5">Untested backup = no backup</text>
+
+  <rect x="652" y="336" width="278" height="218" rx="12" fill="#0b1220" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="672" y="366" fill="#c4b5fd" font-size="14" font-weight="700">SLOs, Alerts &amp; On-Call</text>
+  <text x="672" y="394" fill="#cbd5e1" font-size="12">• 99.9% SLO = 43.2m budget / 30d</text>
+  <text x="672" y="418" fill="#cbd5e1" font-size="12">• Page on symptoms (5xx, p99),</text>
+  <text x="672" y="436" fill="#94a3b8" font-size="11">  NOT noisy CPU spikes!</text>
+  <text x="672" y="462" fill="#cbd5e1" font-size="12">• Burn-rate alerts + Runbook URL</text>
+  <text x="672" y="486" fill="#cbd5e1" font-size="12">• IC + Ops + Comms incident roles</text>
+  <text x="672" y="510" fill="#cbd5e1" font-size="12">• Blameless 48h postmortem</text>
+  <text x="672" y="534" fill="#64748b" font-size="10.5">Alert fatigue kills real response</text>
+
+  <rect x="952" y="336" width="276" height="218" rx="12" fill="#0b1220" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="972" y="366" fill="#fde68a" font-size="14" font-weight="700">Capacity, Load &amp; FinOps</text>
+  <text x="972" y="394" fill="#cbd5e1" font-size="12">• k6: load, stress, spike, soak</text>
+  <text x="972" y="418" fill="#cbd5e1" font-size="12">• Test 2x–3x peak before launches</text>
+  <text x="972" y="442" fill="#cbd5e1" font-size="12">• Tag all resources for cost/team</text>
+  <text x="972" y="466" fill="#cbd5e1" font-size="12">• AWS Budgets anomaly alerts</text>
+  <text x="972" y="490" fill="#cbd5e1" font-size="12">• Log retention + S3 lifecycle</text>
+  <text x="972" y="514" fill="#cbd5e1" font-size="12">• Monthly dep &amp; OS patching</text>
+  <text x="972" y="534" fill="#64748b" font-size="10.5">Track $/1k req &amp; $/tenant LLM spend</text>
+
+  <!-- Bottom Rule Bar -->
+  <rect x="52" y="582" width="1176" height="66" rx="12" fill="#1e293b" stroke="#475569"/>
+  <text x="640" y="611" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Golden Release Rule:  Decouple Deploy from Release (Feature Flags)  •  Small PRs  •  Always Keep a Tested 1-Click Rollback</text>
+  <text x="640" y="633" text-anchor="middle" fill="#94a3b8" font-size="11.5">Avoid Friday afternoon risky deploys — unless you have canary automation, instant kill-switches &amp; healthy on-call coverage.</text>
+</svg>

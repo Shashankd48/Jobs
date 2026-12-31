@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <text x="640" y="42" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">Popular Backend Design Patterns — Mapped to Node.js, Express &amp; Cloud</text>
+  <text x="640" y="66" text-anchor="middle" fill="#94a3b8" font-size="13">Choose the simplest pattern that solves a real change or reliability problem — never add patterns for show</text>
+
+  <!-- Column 1: Creational -->
+  <rect x="44" y="96" width="286" height="546" rx="14" fill="#0b1220" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="44" y="96" width="286" height="44" rx="14" fill="#0f2942"/>
+  <rect x="44" y="122" width="286" height="18" fill="#0f2942"/>
+  <text x="187" y="124" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">CREATIONAL (Object Setup)</text>
+
+  <g transform="translate(62,158)">
+    <rect width="250" height="106" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Factory Method</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Pick implementation by config/type</text>
+    <text x="14" y="66" fill="#7dd3fc" font-size="11">Ex: createStorage('s3' | 'gcs')</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Avoids scattered if/switch chains</text>
+  </g>
+  <g transform="translate(62,280)">
+    <rect width="250" height="106" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Builder</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Construct complex objects step-by-step</text>
+    <text x="14" y="66" fill="#7dd3fc" font-size="11">Ex: SQL QueryBuilder / Email / PDF</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Readable vs 9-arg constructors</text>
+  </g>
+  <g transform="translate(62,402)">
+    <rect width="250" height="106" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Singleton (Use Carefully!)</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">One shared pool/client per process</text>
+    <text x="14" y="66" fill="#7dd3fc" font-size="11">Ex: pg.Pool, Redis client, logger</text>
+    <text x="14" y="88" fill="#fbbf24" font-size="10.5">Trap: mutable state breaks multi-pod!</text>
+  </g>
+  <g transform="translate(62,524)">
+    <rect width="250" height="100" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Dependency Injection (DI)</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Pass deps in instead of hardcoding</text>
+    <text x="14" y="66" fill="#7dd3fc" font-size="11">Ex: NestJS IoC / Express factories</text>
+    <text x="14" y="86" fill="#94a3b8" font-size="10.5">Easy mocking &amp; clean unit tests</text>
+  </g>
+
+  <!-- Column 2: Structural -->
+  <rect x="348" y="96" width="286" height="546" rx="14" fill="#0b1220" stroke="#34d399" stroke-width="1.8"/>
+  <rect x="348" y="96" width="286" height="44" rx="14" fill="#064e3b"/>
+  <rect x="348" y="122" width="286" height="18" fill="#064e3b"/>
+  <text x="491" y="124" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">STRUCTURAL (Wiring &amp; Wrappers)</text>
+
+  <g transform="translate(366,158)">
+    <rect width="250" height="106" rx="10" fill="#1e293b" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Adapter / Anti-Corruption</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Normalize messy 3rd-party SDKs</text>
+    <text x="14" y="66" fill="#6ee7b7" font-size="11">Ex: Razorpay/Stripe -&gt; PaymentPort</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Swap providers without core churn</text>
+  </g>
+  <g transform="translate(366,280)">
+    <rect width="250" height="106" rx="10" fill="#1e293b" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Decorator</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Wrap behavior without subclassing</text>
+    <text x="14" y="66" fill="#6ee7b7" font-size="11">Ex: withRetry(), @UseGuards(), cache()</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Composable logging, timing &amp; retries</text>
+  </g>
+  <g transform="translate(366,402)">
+    <rect width="250" height="106" rx="10" fill="#1e293b" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Facade</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">One simple API over complex steps</text>
+    <text x="14" y="66" fill="#6ee7b7" font-size="11">Ex: CheckoutService orchestrating</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Stock + Order + Outbox + Invoice</text>
+  </g>
+  <g transform="translate(366,524)">
+    <rect width="250" height="100" rx="10" fill="#1e293b" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Proxy &amp; Repository</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Intercept access / abstract storage</text>
+    <text x="14" y="66" fill="#6ee7b7" font-size="11">Ex: Nginx, RDS Proxy, OrderRepo</text>
+    <text x="14" y="86" fill="#94a3b8" font-size="10.5">Keeps SQL/ORM out of domain rules</text>
+  </g>
+
+  <!-- Column 3: Behavioral -->
+  <rect x="652" y="96" width="286" height="546" rx="14" fill="#0b1220" stroke="#a78bfa" stroke-width="1.8"/>
+  <rect x="652" y="96" width="286" height="44" rx="14" fill="#2e1065"/>
+  <rect x="652" y="122" width="286" height="18" fill="#2e1065"/>
+  <text x="795" y="124" text-anchor="middle" fill="#c4b5fd" font-size="14" font-weight="700">BEHAVIORAL (Flow &amp; Logic)</text>
+
+  <g transform="translate(670,158)">
+    <rect width="250" height="106" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Strategy</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Swap algorithms cleanly at runtime</text>
+    <text x="14" y="66" fill="#c4b5fd" font-size="11">Ex: Pricing, Auth, RateLimit, LLM tier</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Open/Closed — add rules safely</text>
+  </g>
+  <g transform="translate(670,280)">
+    <rect width="250" height="106" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Chain of Responsibility</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Sequential handlers passing control</text>
+    <text x="14" y="66" fill="#c4b5fd" font-size="11">Ex: Express middleware (req,res,next)</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Auth -&gt; Limit -&gt; Validate -&gt; Route</text>
+  </g>
+  <g transform="translate(670,402)">
+    <rect width="250" height="106" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Observer / Pub-Sub</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Decouple producers &amp; subscribers</text>
+    <text x="14" y="66" fill="#c4b5fd" font-size="11">Ex: SNS -&gt; SQS, Redis Pub/Sub</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Add new listeners zero coupling</text>
+  </g>
+  <g transform="translate(670,524)">
+    <rect width="250" height="100" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">State Machine &amp; Command</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Explicit legal transitions &amp; jobs</text>
+    <text x="14" y="66" fill="#c4b5fd" font-size="11">Ex: Order lifecycle, Circuit Breaker</text>
+    <text x="14" y="86" fill="#94a3b8" font-size="10.5">Blocks illegal jumps (PAID -&gt; DRAFT)</text>
+  </g>
+
+  <!-- Column 4: Distributed / Enterprise -->
+  <rect x="956" y="96" width="280" height="546" rx="14" fill="#0b1220" stroke="#fbbf24" stroke-width="1.8"/>
+  <rect x="956" y="96" width="280" height="44" rx="14" fill="#451a03"/>
+  <rect x="956" y="122" width="280" height="18" fill="#451a03"/>
+  <text x="1096" y="124" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="700">ARCHITECTURE (Scale &amp; Ops)</text>
+
+  <g transform="translate(972,158)">
+    <rect width="248" height="106" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Unit of Work + Outbox</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Atomic DB writes + safe events</text>
+    <text x="14" y="66" fill="#fde68a" font-size="11">Order + outbox_events in 1 TX</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Eliminates the dual-write bug</text>
+  </g>
+  <g transform="translate(972,280)">
+    <rect width="248" height="106" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">CQRS</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Split write model vs read model</text>
+    <text x="14" y="66" fill="#fde68a" font-size="11">PG Primary -&gt; OpenSearch/Replica</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Only when reads/writes diverge!</text>
+  </g>
+  <g transform="translate(972,402)">
+    <rect width="248" height="106" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">BFF (Backend for Frontend)</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Tailored API per client surface</text>
+    <text x="14" y="66" fill="#fde68a" font-size="11">Mobile BFF vs Web Admin BFF</text>
+    <text x="14" y="88" fill="#94a3b8" font-size="10.5">Cuts chatty mobile round-trips</text>
+  </g>
+  <g transform="translate(972,524)">
+    <rect width="248" height="100" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="14" y="26" fill="#f8fafc" font-size="14" font-weight="700">Strangler Fig &amp; Bulkhead</text>
+    <text x="14" y="46" fill="#cbd5e1" font-size="11.5">Incremental migration &amp; isolation</text>
+    <text x="14" y="66" fill="#fde68a" font-size="11">Migrate 1 slice at a time safely</text>
+    <text x="14" y="86" fill="#94a3b8" font-size="10.5">Avoid big-bang rewrites!</text>
+  </g>
+
+  <text x="640" y="684" text-anchor="middle" fill="#64748b" font-size="12">7-YoE Rule: Patterns are tools, not badges. Start simple (YAGNI) and introduce a pattern only when real friction appears.</text>
+</svg>

@@ -71,6 +71,13 @@ export const SITE_CATEGORIES: SiteCategory[] = [
         readTime: '22 min',
       },
       {
+        title: 'Popular Backend Design Patterns (Node.js & Express)',
+        description: 'Factory, Builder, Singleton traps, DI, Adapter, Decorator, Facade, Strategy, Chain of Responsibility, State Machine, CQRS & Unit of Work.',
+        href: '/docs/18-design-patterns-for-backend-engineers',
+        type: 'Production Guide',
+        readTime: '16 min',
+      },
+      {
         title: '6 Production Express.js Code Samples (VS Code View)',
         description: 'Graceful bootstrap, race-safe checkout route, Redis cache middleware, webhook HMAC/JWT, SSE AI stream, CSV export & workers.',
         href: '/code-vault',
@@ -167,6 +174,20 @@ export const SITE_CATEGORIES: SiteCategory[] = [
         readTime: '15 min',
       },
       {
+        title: 'Security Risks & Exact Fixes Handbook (Vulnerable vs Fixed)',
+        description: '16 real breaches: BOLA/IDOR, BFLA, Mass Assignment, SQLi/NoSQLi, SSRF, XSS/CSRF, Prototype Pollution, ReDoS, Zip Bombs & Supply Chain.',
+        href: '/docs/19-security-risks-and-fixes-handbook',
+        type: 'Production Guide',
+        readTime: '18 min',
+      },
+      {
+        title: '7-YoE Gap Analysis, Missing Topics & Capacity Math',
+        description: 'Honest coverage audit, P0/P1/P2 focus matrix, Consistent Hashing, Bloom Filters, OpenSearch, OLTP vs OLAP, Little’s Law & k6 testing.',
+        href: '/docs/21-gap-analysis-and-missing-topics',
+        type: 'Production Guide',
+        readTime: '15 min',
+      },
+      {
         title: 'Security Protocols, Auth & Authorization',
         description: 'JWT refresh rotation, OAuth 2.0 + PKCE, 2FA/TOTP, RBAC vs ABAC (CASL), OWASP Top 10, SSRF, and timing-safe HMAC webhooks.',
         href: '/notes/07-security-protocols-and-auth',
@@ -197,6 +218,13 @@ export const SITE_CATEGORIES: SiteCategory[] = [
     color: 'border-amber-500/30 hover:border-amber-400/60',
     diagram: DIAGRAMS.aws,
     topics: [
+      {
+        title: 'Managing Production Environments Handbook (7 YoE)',
+        description: 'Dev/Staging/Prod isolation, Zod env boot checks, dual-key secret rotation, Canary & Feature Flags, rollback matrix, PITR drills, SLOs & FinOps.',
+        href: '/docs/20-managing-production-environments',
+        type: 'Production Guide',
+        readTime: '18 min',
+      },
       {
         title: 'Nginx Down Outage & Production Triage',
         description: 'Step-by-step runbook for ERR_CONNECTION_REFUSED, 502, 504, inode exhaustion, keepAliveTimeout mismatch & removing SPOF.',
